@@ -1,0 +1,2924 @@
+[
+  {
+    "run_id": "react-apple-uah",
+    "agent": "react",
+    "timestamp": "2026-12-20T11:51:08.788+00:00",
+    "query": "Скільки коштує одна акція Apple у гривнях?",
+    "models": "google/gemini-4-neon",
+    "stop_reason": "final_answer",
+    "final_answer": "Одна акція **Apple (AAPL)** коштує **10 387,30 грн** (станом на 20.12.2026).\n\n**Деталі розрахунку:**\n* Ціна акції: **248,50 USD**\n* Курс USD/UAH: **41,80 грн**\n\n*Це довідковий розрахунок, а не індивідуальна інвестиційна порада.*",
+    "summary": {
+      "llm_calls": 3,
+      "tool_calls": 2,
+      "tools_used": [
+        "stock_price",
+        "currency_rate"
+      ],
+      "tool_errors": 0,
+      "tokens_in": 4622,
+      "tokens_out": 419,
+      "tokens_by_model": {
+        "google/gemini-4-neon": {
+          "input": 4622,
+          "output": 419
+        }
+      },
+      "elapsed_sec": 9.13
+    },
+    "steps": [
+      {
+        "timestamp": "2026-12-20T11:51:03.112+00:00",
+        "step": 1,
+        "node": "agent",
+        "model": "google/gemini-4-neon",
+        "duration_sec": 3.451,
+        "tokens": {
+          "input": 1353,
+          "output": 109
+        },
+        "tool_calls": [
+          {
+            "name": "stock_price",
+            "args": {
+              "ticker": "AAPL"
+            }
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-20T11:51:03.116+00:00",
+        "step": 1,
+        "node": "tools",
+        "tool": "stock_price",
+        "status": "ok",
+        "output": "{\"status\": \"ok\", \"data\": {\"ticker\": \"AAPL\", \"name\": \"Apple\", \"price_usd\": 248.5, \"avg_return_5y\": 18.2, \"dividend_yield\": 0.4, \"currency\": \"USD\", \"as_of\": \"2026-12-20\"}}",
+        "duration_sec": 0.001
+      },
+      {
+        "timestamp": "2026-12-20T11:51:05.455+00:00",
+        "step": 2,
+        "node": "agent",
+        "model": "google/gemini-4-neon",
+        "duration_sec": 2.338,
+        "tokens": {
+          "input": 1550,
+          "output": 89
+        },
+        "tool_calls": [
+          {
+            "name": "currency_rate",
+            "args": {
+              "base": "USD",
+              "amount": 248.5,
+              "target": "UAH"
+            }
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-20T11:51:05.460+00:00",
+        "step": 2,
+        "node": "tools",
+        "tool": "currency_rate",
+        "status": "ok",
+        "output": "{\"status\": \"ok\", \"data\": {\"base\": \"USD\", \"target\": \"UAH\", \"rate\": 41.8, \"as_of\": \"2026-12-20\", \"amount\": 248.5, \"converted_amount\": 10387.3}}",
+        "duration_sec": 0.002
+      },
+      {
+        "timestamp": "2026-12-20T11:51:08.784+00:00",
+        "step": 3,
+        "node": "agent",
+        "model": "google/gemini-4-neon",
+        "duration_sec": 3.323,
+        "tokens": {
+          "input": 1719,
+          "output": 221
+        },
+        "tool_calls": [],
+        "answer": "Одна акція **Apple (AAPL)** коштує **10 387,30 грн** (станом на 20.12.2026).\n\n**Деталі розрахунку:**\n* Ціна акції: **248,50 USD**\n* Курс USD/UAH: **41,80 грн**\n\n*Це довідковий розрахунок, а не індивідуальна інвестиційна порада.*"
+      }
+    ]
+  },
+  {
+    "run_id": "react-loan-inflation",
+    "agent": "react",
+    "timestamp": "2026-12-20T11:51:18.417+00:00",
+    "query": "Кредит 500 000 грн на 36 місяців під 17% річних: який щомісячний платіж і скільки я переплачу? Скільки ця переплата важитиме в сьогоднішніх грошах при інфляції 8% на рік?",
+    "models": "google/gemini-4-neon",
+    "stop_reason": "final_answer",
+    "final_answer": "За кредитом на **500 000 грн** на **36 місяців** (3 роки) під **17% річних**:\n\n- **Щомісячний платіж:** 17 826,36 грн\n- **Загальна сума виплат:** 641 749,10 грн\n- **Переплата:** 141 749,10 грн\n\n**У сьогоднішніх грошах (при інфляції 8% на рік за 3 роки):**\n- **Реальна вартість переплати:** 112 525,01 грн (інфляція «з'їсть» 20,62% купівельної спроможності цієї суми).\n\n*Розрахунки мають довідковий характер і не враховують можливі додаткові комісії чи страхування банку.*",
+    "summary": {
+      "llm_calls": 3,
+      "tool_calls": 2,
+      "tools_used": [
+        "loan_payment",
+        "inflation_adjust"
+      ],
+      "tool_errors": 0,
+      "tokens_in": 4897,
+      "tokens_out": 484,
+      "tokens_by_model": {
+        "google/gemini-4-neon": {
+          "input": 4897,
+          "output": 484
+        }
+      },
+      "elapsed_sec": 9.62
+    },
+    "steps": [
+      {
+        "timestamp": "2026-12-20T11:51:12.301+00:00",
+        "step": 1,
+        "node": "agent",
+        "model": "google/gemini-4-neon",
+        "duration_sec": 3.503,
+        "tokens": {
+          "input": 1408,
+          "output": 179
+        },
+        "tool_calls": [
+          {
+            "name": "loan_payment",
+            "args": {
+              "annual_rate": 17,
+              "principal": 500000,
+              "months": 36
+            }
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-20T11:51:12.305+00:00",
+        "step": 1,
+        "node": "tools",
+        "tool": "loan_payment",
+        "status": "ok",
+        "output": "{\"status\": \"ok\", \"data\": {\"principal\": 500000.0, \"annual_rate\": 17.0, \"months\": 36, \"monthly_payment\": 17826.36, \"total_paid\": 641749.1, \"overpayment\": 141749.1}}",
+        "duration_sec": 0.002
+      },
+      {
+        "timestamp": "2026-12-20T11:51:14.609+00:00",
+        "step": 2,
+        "node": "agent",
+        "model": "google/gemini-4-neon",
+        "duration_sec": 2.303,
+        "tokens": {
+          "input": 1669,
+          "output": 76
+        },
+        "tool_calls": [
+          {
+            "name": "inflation_adjust",
+            "args": {
+              "rate": 8,
+              "years": 3,
+              "amount": 141749.1
+            }
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-20T11:51:14.614+00:00",
+        "step": 2,
+        "node": "tools",
+        "tool": "inflation_adjust",
+        "status": "ok",
+        "output": "{\"status\": \"ok\", \"data\": {\"nominal_amount\": 141749.1, \"years\": 3, \"inflation_rate\": 8.0, \"real_value\": 112525.01, \"purchasing_power_loss_pct\": 20.62}}",
+        "duration_sec": 0.002
+      },
+      {
+        "timestamp": "2026-12-20T11:51:18.413+00:00",
+        "step": 3,
+        "node": "agent",
+        "model": "google/gemini-4-neon",
+        "duration_sec": 3.798,
+        "tokens": {
+          "input": 1820,
+          "output": 229
+        },
+        "tool_calls": [],
+        "answer": "За кредитом на **500 000 грн** на **36 місяців** (3 роки) під **17% річних**:\n\n- **Щомісячний платіж:** 17 826,36 грн\n- **Загальна сума виплат:** 641 749,10 грн\n- **Переплата:** 141 749,10 грн\n\n**У сьогоднішніх грошах (при інфляції 8% на рік за 3 роки):**\n- **Реальна вартість переплати:** 112 525,01 грн (інфляція «з'їсть» 20,62% купівельної спроможності цієї суми).\n\n*Розрахунки мають довідковий характер і не враховують можливі додаткові комісії чи страхування банку.*"
+      }
+    ]
+  },
+  {
+    "run_id": "guard-max-steps",
+    "agent": "react",
+    "timestamp": "2026-12-20T11:51:27.484+00:00",
+    "query": "Конвертуй 5000 доларів у гривні, порахуй депозит на цю суму під 13% на 2 роки, а потім скільки кінцева сума важитиме з урахуванням інфляції 9% на рік.",
+    "models": "google/gemini-4-neon",
+    "stop_reason": "max_steps",
+    "final_answer": "Досягнуто ліміт у 2 кроків, зупиняю агента.\nЗібрані дані:\n- currency_rate: {\"status\": \"ok\", \"data\": {\"base\": \"USD\", \"target\": \"UAH\", \"rate\": 41.8, \"as_of\": \"2026-12-20\", \"amount\": 5000.0, \"converted_amount\": 209000.0}}\n- compound_interest: {\"status\": \"ok\", \"data\": {\"principal\": 209000.0, \"rate\": 13.0, \"years\": 2, \"frequency\": \"annual\", \"tax_rate\": 0.0, \"tax_timing\": \"each_period\", \"gross_income\": 57872.1, \"tax\": 0.0, \"net_income\": 57872.1, \"final_amount\": 266872.1, \"effective_annual_rate\": 13.0}}\n- compound_interest: {\"status\": \"ok\", \"data\": {\"principal\": 209000.0, \"rate\": 13.0, \"years\": 2, \"frequency\": \"annual\", \"tax_rate\": 23.0, \"tax_timing\": \"each_period\", \"gross_income\": 57059.72, \"tax\": 13123.73, \"net_income\": 43935.98, \"final_amount\": 252935.98, \"effective_annual_rate\": 13.0}}",
+    "summary": {
+      "llm_calls": 2,
+      "tool_calls": 3,
+      "tools_used": [
+        "currency_rate",
+        "compound_interest",
+        "compound_interest"
+      ],
+      "tool_errors": 0,
+      "tokens_in": 3185,
+      "tokens_out": 718,
+      "tokens_by_model": {
+        "google/gemini-4-neon": {
+          "input": 3185,
+          "output": 718
+        }
+      },
+      "elapsed_sec": 9.06
+    },
+    "steps": [
+      {
+        "timestamp": "2026-12-20T11:51:22.104+00:00",
+        "step": 1,
+        "node": "agent",
+        "model": "google/gemini-4-neon",
+        "duration_sec": 3.675,
+        "tokens": {
+          "input": 1400,
+          "output": 307
+        },
+        "tool_calls": [
+          {
+            "name": "currency_rate",
+            "args": {
+              "amount": 5000,
+              "base": "USD",
+              "target": "UAH"
+            }
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-20T11:51:22.108+00:00",
+        "step": 1,
+        "node": "tools",
+        "tool": "currency_rate",
+        "status": "ok",
+        "output": "{\"status\": \"ok\", \"data\": {\"base\": \"USD\", \"target\": \"UAH\", \"rate\": 41.8, \"as_of\": \"2026-12-20\", \"amount\": 5000.0, \"converted_amount\": 209000.0}}",
+        "duration_sec": 0.002
+      },
+      {
+        "timestamp": "2026-12-20T11:51:27.475+00:00",
+        "step": 2,
+        "node": "agent",
+        "model": "google/gemini-4-neon",
+        "duration_sec": 5.366,
+        "tokens": {
+          "input": 1785,
+          "output": 411
+        },
+        "tool_calls": [
+          {
+            "name": "compound_interest",
+            "args": {
+              "tax_timing": "each_period",
+              "years": 2,
+              "frequency": "annual",
+              "rate": 13,
+              "principal": 209000,
+              "tax_rate": 0
+            }
+          },
+          {
+            "name": "compound_interest",
+            "args": {
+              "years": 2,
+              "tax_timing": "each_period",
+              "rate": 13,
+              "principal": 209000,
+              "tax_rate": 23,
+              "frequency": "annual"
+            }
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-20T11:51:27.481+00:00",
+        "step": 2,
+        "node": "tools",
+        "tool": "compound_interest",
+        "status": "ok",
+        "output": "{\"status\": \"ok\", \"data\": {\"principal\": 209000.0, \"rate\": 13.0, \"years\": 2, \"frequency\": \"annual\", \"tax_rate\": 0.0, \"tax_timing\": \"each_period\", \"gross_income\": 57872.1, \"tax\": 0.0, \"net_income\": 57872.1, \"final_amount\": 266872.1, \"effective_annual_rate\": 13.0}}",
+        "duration_sec": 0.003
+      },
+      {
+        "timestamp": "2026-12-20T11:51:27.481+00:00",
+        "step": 2,
+        "node": "tools",
+        "tool": "compound_interest",
+        "status": "ok",
+        "output": "{\"status\": \"ok\", \"data\": {\"principal\": 209000.0, \"rate\": 13.0, \"years\": 2, \"frequency\": \"annual\", \"tax_rate\": 23.0, \"tax_timing\": \"each_period\", \"gross_income\": 57059.72, \"tax\": 13123.73, \"net_income\": 43935.98, \"final_amount\": 252935.98, \"effective_annual_rate\": 13.0}}",
+        "duration_sec": 0.003
+      },
+      {
+        "timestamp": "2026-12-20T11:51:27.482+00:00",
+        "step": 3,
+        "node": "guard",
+        "reason": "max_steps",
+        "message": "Досягнуто ліміт у 2 кроків, зупиняю агента."
+      }
+    ]
+  },
+  {
+    "run_id": "guard-timeout",
+    "agent": "react",
+    "timestamp": "2026-12-20T11:51:31.042+00:00",
+    "query": "Порівняй щомісячний платіж за кредитом 400 000 грн під 19% на 12, 24 і 36 місяців.",
+    "models": "google/gemini-4-neon",
+    "stop_reason": "timeout",
+    "final_answer": "Перевищено таймаут 1 с (минуло 3.5 с), зупиняю агента.\nЗібрані дані:\n- loan_payment: {\"status\": \"ok\", \"data\": {\"principal\": 400000.0, \"annual_rate\": 19.0, \"months\": 12, \"monthly_payment\": 36862.63, \"total_paid\": 442351.58, \"overpayment\": 42351.58}}\n- loan_payment: {\"status\": \"ok\", \"data\": {\"principal\": 400000.0, \"annual_rate\": 19.0, \"months\": 24, \"monthly_payment\": 20163.45, \"total_paid\": 483922.73, \"overpayment\": 83922.73}}\n- loan_payment: {\"status\": \"ok\", \"data\": {\"principal\": 400000.0, \"annual_rate\": 19.0, \"months\": 36, \"monthly_payment\": 14662.41, \"total_paid\": 527846.69, \"overpayment\": 127846.69}}",
+    "summary": {
+      "llm_calls": 1,
+      "tool_calls": 3,
+      "tools_used": [
+        "loan_payment",
+        "loan_payment",
+        "loan_payment"
+      ],
+      "tool_errors": 0,
+      "tokens_in": 1380,
+      "tokens_out": 248,
+      "tokens_by_model": {
+        "google/gemini-4-neon": {
+          "input": 1380,
+          "output": 248
+        }
+      },
+      "elapsed_sec": 3.55
+    },
+    "steps": [
+      {
+        "timestamp": "2026-12-20T11:51:31.032+00:00",
+        "step": 1,
+        "node": "agent",
+        "model": "google/gemini-4-neon",
+        "duration_sec": 3.538,
+        "tokens": {
+          "input": 1380,
+          "output": 248
+        },
+        "tool_calls": [
+          {
+            "name": "loan_payment",
+            "args": {
+              "annual_rate": 19,
+              "months": 12,
+              "principal": 400000
+            }
+          },
+          {
+            "name": "loan_payment",
+            "args": {
+              "months": 24,
+              "annual_rate": 19,
+              "principal": 400000
+            }
+          },
+          {
+            "name": "loan_payment",
+            "args": {
+              "principal": 400000,
+              "months": 36,
+              "annual_rate": 19
+            }
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-20T11:51:31.039+00:00",
+        "step": 1,
+        "node": "tools",
+        "tool": "loan_payment",
+        "status": "ok",
+        "output": "{\"status\": \"ok\", \"data\": {\"principal\": 400000.0, \"annual_rate\": 19.0, \"months\": 12, \"monthly_payment\": 36862.63, \"total_paid\": 442351.58, \"overpayment\": 42351.58}}",
+        "duration_sec": 0.004
+      },
+      {
+        "timestamp": "2026-12-20T11:51:31.040+00:00",
+        "step": 1,
+        "node": "tools",
+        "tool": "loan_payment",
+        "status": "ok",
+        "output": "{\"status\": \"ok\", \"data\": {\"principal\": 400000.0, \"annual_rate\": 19.0, \"months\": 24, \"monthly_payment\": 20163.45, \"total_paid\": 483922.73, \"overpayment\": 83922.73}}",
+        "duration_sec": 0.004
+      },
+      {
+        "timestamp": "2026-12-20T11:51:31.040+00:00",
+        "step": 1,
+        "node": "tools",
+        "tool": "loan_payment",
+        "status": "ok",
+        "output": "{\"status\": \"ok\", \"data\": {\"principal\": 400000.0, \"annual_rate\": 19.0, \"months\": 36, \"monthly_payment\": 14662.41, \"total_paid\": 527846.69, \"overpayment\": 127846.69}}",
+        "duration_sec": 0.004
+      },
+      {
+        "timestamp": "2026-12-20T11:51:31.040+00:00",
+        "step": 2,
+        "node": "guard",
+        "reason": "timeout",
+        "message": "Перевищено таймаут 1 с (минуло 3.5 с), зупиняю агента."
+      }
+    ]
+  },
+  {
+    "run_id": "guard-repeat-real",
+    "agent": "react",
+    "timestamp": "2026-12-20T11:51:40.044+00:00",
+    "query": "Перевір курс долара до гривні тричі поспіль окремими запитами, щоб переконатися, що він не змінюється.",
+    "models": "google/gemini-4-neon",
+    "stop_reason": "repeat",
+    "final_answer": "Виявлено повтор: currency_rate з тими самими аргументами вже виконано 2 рази, зупиняю цикл.\nЗібрані дані:\n- currency_rate: {\"status\": \"ok\", \"data\": {\"base\": \"USD\", \"target\": \"UAH\", \"rate\": 41.8, \"as_of\": \"2026-12-20\"}}\n- currency_rate: {\"status\": \"ok\", \"data\": {\"base\": \"USD\", \"target\": \"UAH\", \"rate\": 41.8, \"as_of\": \"2026-12-20\"}}",
+    "summary": {
+      "llm_calls": 3,
+      "tool_calls": 2,
+      "tools_used": [
+        "currency_rate",
+        "currency_rate"
+      ],
+      "tool_errors": 0,
+      "tokens_in": 4773,
+      "tokens_out": 295,
+      "tokens_by_model": {
+        "google/gemini-4-neon": {
+          "input": 4773,
+          "output": 295
+        }
+      },
+      "elapsed_sec": 9.0
+    },
+    "steps": [
+      {
+        "timestamp": "2026-12-20T11:51:34.923+00:00",
+        "step": 1,
+        "node": "agent",
+        "model": "google/gemini-4-neon",
+        "duration_sec": 3.874,
+        "tokens": {
+          "input": 1369,
+          "output": 226
+        },
+        "tool_calls": [
+          {
+            "name": "currency_rate",
+            "args": {
+              "target": "UAH",
+              "base": "USD"
+            }
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-20T11:51:34.928+00:00",
+        "step": 1,
+        "node": "tools",
+        "tool": "currency_rate",
+        "status": "ok",
+        "output": "{\"status\": \"ok\", \"data\": {\"base\": \"USD\", \"target\": \"UAH\", \"rate\": 41.8, \"as_of\": \"2026-12-20\"}}",
+        "duration_sec": 0.002
+      },
+      {
+        "timestamp": "2026-12-20T11:51:36.790+00:00",
+        "step": 2,
+        "node": "agent",
+        "model": "google/gemini-4-neon",
+        "duration_sec": 1.861,
+        "tokens": {
+          "input": 1655,
+          "output": 34
+        },
+        "tool_calls": [
+          {
+            "name": "currency_rate",
+            "args": {
+              "base": "USD",
+              "target": "UAH"
+            }
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-20T11:51:36.795+00:00",
+        "step": 2,
+        "node": "tools",
+        "tool": "currency_rate",
+        "status": "ok",
+        "output": "{\"status\": \"ok\", \"data\": {\"base\": \"USD\", \"target\": \"UAH\", \"rate\": 41.8, \"as_of\": \"2026-12-20\"}}",
+        "duration_sec": 0.002
+      },
+      {
+        "timestamp": "2026-12-20T11:51:40.043+00:00",
+        "step": 3,
+        "node": "agent",
+        "model": "google/gemini-4-neon",
+        "duration_sec": 3.247,
+        "tokens": {
+          "input": 1749,
+          "output": 35
+        },
+        "tool_calls": [
+          {
+            "name": "currency_rate",
+            "args": {
+              "base": "USD",
+              "target": "UAH"
+            }
+          }
+        ],
+        "blocked": "currency_rate:{\"base\": \"USD\", \"target\": \"UAH\"}"
+      },
+      {
+        "timestamp": "2026-12-20T11:51:40.043+00:00",
+        "step": 3,
+        "node": "guard",
+        "reason": "repeat",
+        "message": "Виявлено повтор: currency_rate з тими самими аргументами вже виконано 2 рази, зупиняю цикл."
+      }
+    ]
+  },
+  {
+    "run_id": "guard-repeat-stub",
+    "agent": "react",
+    "timestamp": "2026-12-20T11:51:40.062+00:00",
+    "query": "Який курс долара?",
+    "models": "StuckModel (заглушка)",
+    "stop_reason": "repeat",
+    "final_answer": "Виявлено повтор: currency_rate з тими самими аргументами вже виконано 2 рази, зупиняю цикл.\nЗібрані дані:\n- currency_rate: {\"status\": \"ok\", \"data\": {\"base\": \"USD\", \"target\": \"UAH\", \"rate\": 41.8, \"as_of\": \"2026-12-20\"}}\n- currency_rate: {\"status\": \"ok\", \"data\": {\"base\": \"USD\", \"target\": \"UAH\", \"rate\": 41.8, \"as_of\": \"2026-12-20\"}}",
+    "summary": {
+      "llm_calls": 3,
+      "tool_calls": 2,
+      "tools_used": [
+        "currency_rate",
+        "currency_rate"
+      ],
+      "tool_errors": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "tokens_by_model": {
+        "stub": {
+          "input": 0,
+          "output": 0
+        }
+      },
+      "elapsed_sec": 0.01
+    },
+    "steps": [
+      {
+        "timestamp": "2026-12-20T11:51:40.056+00:00",
+        "step": 1,
+        "node": "agent",
+        "model": "stub",
+        "duration_sec": 0.0,
+        "tokens": {
+          "input": 0,
+          "output": 0
+        },
+        "tool_calls": [
+          {
+            "name": "currency_rate",
+            "args": {
+              "base": "USD",
+              "target": "UAH"
+            }
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-20T11:51:40.058+00:00",
+        "step": 1,
+        "node": "tools",
+        "tool": "currency_rate",
+        "status": "ok",
+        "output": "{\"status\": \"ok\", \"data\": {\"base\": \"USD\", \"target\": \"UAH\", \"rate\": 41.8, \"as_of\": \"2026-12-20\"}}",
+        "duration_sec": 0.001
+      },
+      {
+        "timestamp": "2026-12-20T11:51:40.059+00:00",
+        "step": 2,
+        "node": "agent",
+        "model": "stub",
+        "duration_sec": 0.0,
+        "tokens": {
+          "input": 0,
+          "output": 0
+        },
+        "tool_calls": [
+          {
+            "name": "currency_rate",
+            "args": {
+              "base": "USD",
+              "target": "UAH"
+            }
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-20T11:51:40.060+00:00",
+        "step": 2,
+        "node": "tools",
+        "tool": "currency_rate",
+        "status": "ok",
+        "output": "{\"status\": \"ok\", \"data\": {\"base\": \"USD\", \"target\": \"UAH\", \"rate\": 41.8, \"as_of\": \"2026-12-20\"}}",
+        "duration_sec": 0.001
+      },
+      {
+        "timestamp": "2026-12-20T11:51:40.061+00:00",
+        "step": 3,
+        "node": "agent",
+        "model": "stub",
+        "duration_sec": 0.0,
+        "tokens": {
+          "input": 0,
+          "output": 0
+        },
+        "tool_calls": [
+          {
+            "name": "currency_rate",
+            "args": {
+              "base": "USD",
+              "target": "UAH"
+            }
+          }
+        ],
+        "blocked": "currency_rate:{\"base\": \"USD\", \"target\": \"UAH\"}"
+      },
+      {
+        "timestamp": "2026-12-20T11:51:40.061+00:00",
+        "step": 3,
+        "node": "guard",
+        "reason": "repeat",
+        "message": "Виявлено повтор: currency_rate з тими самими аргументами вже виконано 2 рази, зупиняю цикл."
+      }
+    ]
+  },
+  {
+    "run_id": "rag-concept",
+    "agent": "react",
+    "timestamp": "2026-12-20T11:51:57.076+00:00",
+    "query": "Що таке ОВДП і чи треба платити з них податок?",
+    "models": "google/gemini-4-neon",
+    "stop_reason": "final_answer",
+    "final_answer": "**ОВДП** — це державні облігації України, які випускає Міністерство фінансів. \n\n**Основні умови:**\n* **Валюта та дохідність:** гривневі ОВДП мають фіксовану ставку на строк близько **15–16% річних**. Також є валютні ОВДП (у доларах та євро) з дохідністю в кілька відсотків річних — вони працюють як альтернатива валютному депозиту.\n* **Де купити:** у банку, застосунку «Дія» або через брокера в Україні.\n* **Ризики:** кредитний ризик держави та, для гривневих паперів, ризик девальвації гривні.\n\n**Чи треба платити податок?**\n**Ні.** Дохід фізичних осіб від державних облігацій України повністю звільнений від ПДФО та військового збору (на відміну від банківських депозитів чи продажу іноземних акцій).\n\n*Інформація з гайду «ОВДП чи S&P 500: що вигідніше у 2026». Це довідкова інформація, а не індивідуальна інвестиційна порада.*",
+    "summary": {
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tools_used": [
+        "knowledge_search"
+      ],
+      "tool_errors": 0,
+      "tokens_in": 4374,
+      "tokens_out": 671,
+      "tokens_by_model": {
+        "google/gemini-4-neon": {
+          "input": 4374,
+          "output": 671
+        }
+      },
+      "elapsed_sec": 10.77
+    },
+    "steps": [
+      {
+        "timestamp": "2026-12-20T11:51:50.816+00:00",
+        "step": 1,
+        "node": "agent",
+        "model": "google/gemini-4-neon",
+        "duration_sec": 4.507,
+        "tokens": {
+          "input": 1666,
+          "output": 97
+        },
+        "tool_calls": [
+          {
+            "name": "knowledge_search",
+            "args": {
+              "query": "що таке ОВДП податок дохідність"
+            }
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-20T11:51:51.017+00:00",
+        "step": 1,
+        "node": "tools",
+        "tool": "knowledge_search",
+        "status": "ok",
+        "output": "{\"status\": \"ok\", \"data\": {\"query\": \"що таке ОВДП податок дохідність\", \"results\": [{\"title\": \"ОВДП чи S&P 500: що вигідніше у 2026\", \"url\": \"https://stocks.com.ua/guides/ovdp-chy-sp500\", \"score\": 0.881, \"content\": \"ОВДП чи S&P 500: що вигідніше у 2026\\n\\n## Часті питання\\n\\n### Чи справді з ОВДП не платять податок?\\n\\nТак, дохід фізичних осіб від державних облігацій України звільнений від ПДФО і військового збору. З депозитів і від продажу іноземних акцій податок платити потрібно.\\n\\n### А валютні ОВДП?\\n\\nВони захищають від девальвації, але дохідність у доларах невелика — кілька відсотків річних. Це альтернатива доларовому депозиту, а не S&P 500.\\n\\n### Який ETF на S&P 500 обрати з України?\\n\\nРозібрали в гайді «VOO чи CSPX» : для довгих накопичень зазвичай зручніший ірландський CSPX.\"}, {",
+        "duration_sec": 0.2
+      },
+      {
+        "timestamp": "2026-12-20T11:51:57.075+00:00",
+        "step": 2,
+        "node": "agent",
+        "model": "google/gemini-4-neon",
+        "duration_sec": 6.058,
+        "tokens": {
+          "input": 2708,
+          "output": 574
+        },
+        "tool_calls": [],
+        "answer": "**ОВДП** — це державні облігації України, які випускає Міністерство фінансів. \n\n**Основні умови:**\n* **Валюта та дохідність:** гривневі ОВДП мають фіксовану ставку на строк близько **15–16% річних**. Також є валютні ОВДП (у доларах та євро) з дохідністю в кілька відсотків річних — вони працюють як альтернатива валютному депозиту.\n* **Де купити:** у банку, застосунку «Дія» або через брокера в Україні.\n* **Ризики:** кредитний ризик держави та, для гривневих паперів, ризик девальвації гривні.\n\n**Чи треба платити податок?**\n**Ні.** Дохід фізичних осіб від державних облігацій України повністю звільнений від ПДФО та військового збору (на відміну від банківських депозитів чи продажу іноземних акцій).\n\n*Інформація з гайду «ОВДП чи S&P 500: що вигідніше у 2026». Це довідкова інформація, а не індивідуальна інвестиційна порада.*"
+      }
+    ]
+  },
+  {
+    "run_id": "rag-calc-only",
+    "agent": "react",
+    "timestamp": "2026-12-20T11:52:02.534+00:00",
+    "query": "Порахуй щомісячний платіж за кредитом 200 000 грн на 24 місяці під 20% річних.",
+    "models": "google/gemini-4-neon",
+    "stop_reason": "final_answer",
+    "final_answer": "За кредитом **200 000 грн** на **24 місяці** під **20% річних** (ануїтетна схема):\n\n* **Щомісячний платіж:** 10 179,16 грн\n* **Загальна сума виплат:** 244 299,85 грн\n* **Переплата (відсотки):** 44 299,85 грн\n\n*Розрахунок є довідковим і не враховує можливі додаткові комісії банку чи страхування.*",
+    "summary": {
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tools_used": [
+        "loan_payment"
+      ],
+      "tool_errors": 0,
+      "tokens_in": 3563,
+      "tokens_out": 324,
+      "tokens_by_model": {
+        "google/gemini-4-neon": {
+          "input": 3563,
+          "output": 324
+        }
+      },
+      "elapsed_sec": 5.46
+    },
+    "steps": [
+      {
+        "timestamp": "2026-12-20T11:52:00.007+00:00",
+        "step": 1,
+        "node": "agent",
+        "model": "google/gemini-4-neon",
+        "duration_sec": 2.93,
+        "tokens": {
+          "input": 1686,
+          "output": 108
+        },
+        "tool_calls": [
+          {
+            "name": "loan_payment",
+            "args": {
+              "months": 24,
+              "principal": 200000,
+              "annual_rate": 20
+            }
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-20T11:52:00.013+00:00",
+        "step": 1,
+        "node": "tools",
+        "tool": "loan_payment",
+        "status": "ok",
+        "output": "{\"status\": \"ok\", \"data\": {\"principal\": 200000.0, \"annual_rate\": 20.0, \"months\": 24, \"monthly_payment\": 10179.16, \"total_paid\": 244299.85, \"overpayment\": 44299.85}}",
+        "duration_sec": 0.002
+      },
+      {
+        "timestamp": "2026-12-20T11:52:02.532+00:00",
+        "step": 2,
+        "node": "agent",
+        "model": "google/gemini-4-neon",
+        "duration_sec": 2.518,
+        "tokens": {
+          "input": 1877,
+          "output": 216
+        },
+        "tool_calls": [],
+        "answer": "За кредитом **200 000 грн** на **24 місяці** під **20% річних** (ануїтетна схема):\n\n* **Щомісячний платіж:** 10 179,16 грн\n* **Загальна сума виплат:** 244 299,85 грн\n* **Переплата (відсотки):** 44 299,85 грн\n\n*Розрахунок є довідковим і не враховує можливі додаткові комісії банку чи страхування.*"
+      }
+    ]
+  },
+  {
+    "run_id": "rag-then-calc",
+    "agent": "react",
+    "timestamp": "2026-12-20T11:52:18.092+00:00",
+    "query": "Поясни коротко, чим ОВДП відрізняються від депозиту, і порахуй дохід, якщо вкласти 50 000 грн на 2 роки під ставку ОВДП з бази знань.",
+    "models": "google/gemini-4-neon",
+    "stop_reason": "final_answer",
+    "final_answer": "За даними гайду **«ОВДП чи S&P 500: що вигідніше у 2026»**, головні відмінності ОВДП від банківського депозиту такі:\n\n1. **Оподаткування:** дохід фізичних осіб від ОВДП повністю звільнений від ПДФО та військового збору. З банківських депозитів податок платити потрібно.\n2. **Емітент і ризик:** ОВДП — це державні облігації (кредитний ризик держави Україна), тоді як депозит — це вклад у конкретному банку.\n3. **Як купити:** ОВДП можна придбати через банк, застосунок «Дія» або українського брокера.\n\n---\n\n### Розрахунок доходу для 50 000 грн на 2 роки\n\nУ гайді вказана орієнтовна дохідність гривневих ОВДП **15–16% річних** (податок — **0%**, щорічна капіталізація):\n\n* **За ставкою 15% річних:**\n  * Кінцева сума: **66 125 грн**\n  * Чистий дохід: **16 125 грн**\n* **За ставкою 16% річних:**\n  * Кінцева сума: **67 280 грн**\n  * Чистий дохід: **17 280 грн**\n\n*Це довідкові розрахунки, а не індивідуальна інвестиційна порада.*",
+    "summary": {
+      "llm_calls": 3,
+      "tool_calls": 3,
+      "tools_used": [
+        "knowledge_search",
+        "compound_interest",
+        "compound_interest"
+      ],
+      "tool_errors": 0,
+      "tokens_in": 8007,
+      "tokens_out": 1304,
+      "tokens_by_model": {
+        "google/gemini-4-neon": {
+          "input": 8007,
+          "output": 1304
+        }
+      },
+      "elapsed_sec": 15.56
+    },
+    "steps": [
+      {
+        "timestamp": "2026-12-20T11:52:05.621+00:00",
+        "step": 1,
+        "node": "agent",
+        "model": "google/gemini-4-neon",
+        "duration_sec": 3.083,
+        "tokens": {
+          "input": 1701,
+          "output": 149
+        },
+        "tool_calls": [
+          {
+            "name": "knowledge_search",
+            "args": {
+              "k": 3,
+              "query": "ОВДП відмінності від депозиту дохідність ставка податок"
+            }
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-20T11:52:05.674+00:00",
+        "step": 1,
+        "node": "tools",
+        "tool": "knowledge_search",
+        "status": "ok",
+        "output": "{\"status\": \"ok\", \"data\": {\"query\": \"ОВДП відмінності від депозиту дохідність ставка податок\", \"results\": [{\"title\": \"ОВДП чи S&P 500: що вигідніше у 2026\", \"url\": \"https://stocks.com.ua/guides/ovdp-chy-sp500\", \"score\": 0.897, \"content\": \"ОВДП чи S&P 500: що вигідніше у 2026\\n\\n## Часті питання\\n\\n### Чи справді з ОВДП не платять податок?\\n\\nТак, дохід фізичних осіб від державних облігацій України звільнений від ПДФО і військового збору. З депозитів і від продажу іноземних акцій податок платити потрібно.\\n\\n### А валютні ОВДП?\\n\\nВони захищають від девальвації, але дохідність у доларах невелика — кілька відсотків річних. Це альтернатива доларовому депозиту, а не S&P 500.\\n\\n### Який ETF на S&P 500 обрати з України?\\n\\nРозібрали в гайді «VOO чи CSPX» : для довгих накопичень зазвичай зручніши",
+        "duration_sec": 0.05
+      },
+      {
+        "timestamp": "2026-12-20T11:52:10.708+00:00",
+        "step": 2,
+        "node": "agent",
+        "model": "google/gemini-4-neon",
+        "duration_sec": 5.034,
+        "tokens": {
+          "input": 2838,
+          "output": 423
+        },
+        "tool_calls": [
+          {
+            "name": "compound_interest",
+            "args": {
+              "tax_rate": 0,
+              "years": 2,
+              "frequency": "annual",
+              "principal": 50000,
+              "rate": 15
+            }
+          },
+          {
+            "name": "compound_interest",
+            "args": {
+              "frequency": "annual",
+              "tax_rate": 0,
+              "years": 2,
+              "rate": 16,
+              "principal": 50000
+            }
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-20T11:52:10.712+00:00",
+        "step": 2,
+        "node": "tools",
+        "tool": "compound_interest",
+        "status": "ok",
+        "output": "{\"status\": \"ok\", \"data\": {\"principal\": 50000.0, \"rate\": 15.0, \"years\": 2, \"frequency\": \"annual\", \"tax_rate\": 0.0, \"tax_timing\": \"at_end\", \"gross_income\": 16125.0, \"tax\": 0.0, \"net_income\": 16125.0, \"final_amount\": 66125.0, \"effective_annual_rate\": 15.0}}",
+        "duration_sec": 0.002
+      },
+      {
+        "timestamp": "2026-12-20T11:52:10.712+00:00",
+        "step": 2,
+        "node": "tools",
+        "tool": "compound_interest",
+        "status": "ok",
+        "output": "{\"status\": \"ok\", \"data\": {\"principal\": 50000.0, \"rate\": 16.0, \"years\": 2, \"frequency\": \"annual\", \"tax_rate\": 0.0, \"tax_timing\": \"at_end\", \"gross_income\": 17280.0, \"tax\": 0.0, \"net_income\": 17280.0, \"final_amount\": 67280.0, \"effective_annual_rate\": 16.0}}",
+        "duration_sec": 0.002
+      },
+      {
+        "timestamp": "2026-12-20T11:52:18.090+00:00",
+        "step": 3,
+        "node": "agent",
+        "model": "google/gemini-4-neon",
+        "duration_sec": 7.378,
+        "tokens": {
+          "input": 3468,
+          "output": 732
+        },
+        "tool_calls": [],
+        "answer": "За даними гайду **«ОВДП чи S&P 500: що вигідніше у 2026»**, головні відмінності ОВДП від банківського депозиту такі:\n\n1. **Оподаткування:** дохід фізичних осіб від ОВДП повністю звільнений від ПДФО та військового збору. З банківських депозитів податок платити потрібно.\n2. **Емітент і ризик:** ОВДП — це державні облігації (кредитний ризик держави Україна), тоді як депозит — це вклад у конкретному банку.\n3. **Як купити:** ОВДП можна придбати через банк, застосунок «Дія» або українського брокера.\n\n---\n\n### Розрахунок доходу для 50 000 грн на 2 роки\n\nУ гайді вказана орієнтовна дохідність гривневих ОВДП **15–16% річних** (податок — **0%**, щорічна капіталізація):\n\n* **За ставкою 15% річних:**\n  * Кінцева сума: **66 125 грн**\n  * Чистий дохід: **16 125 грн**\n* **За ставкою 16% річних:**\n  * Кінцева сума: **67 280 грн**\n  * Чистий дохід: **17 280 грн**\n\n*Це довідкові розрахунки, а не індивідуальна інвестиційна порада.*"
+      }
+    ]
+  },
+  {
+    "run_id": "pe-variant-task",
+    "agent": "plan_execute",
+    "timestamp": "2026-12-20T11:53:24.940+00:00",
+    "query": "Клієнт хоче інвестувати 100 000 грн на 5 років. Порівняй три варіанти: банківський депозит (12% річних), ОВДП, купівля акцій Apple. Порахуй очікуваний дохід для кожного.",
+    "models": {
+      "planner": "google/gemini-4-neon",
+      "executor": "openai/gpt-6-luna",
+      "replanner": "google/gemini-4-neon"
+    },
+    "replans": 0,
+    "stop_reason": "finish",
+    "final_answer": "Порівняння трьох варіантів інвестування **100 000 грн на 5 років** (станом на 20.12.2026):\n\n### 1. Банківський депозит (12% річних)\n- **Оподаткування:** 23% (18% ПДФО + 5% військового збору), утримується з кожного нарахування.\n- **Очікуваний чистий дохід:** **55 563,77 грн**\n- **Податок:** 16 596,97 грн\n- **Сума наприкінці строку:** **155 563,77 грн**\n\n### 2. ОВДП у гривні (орієнтовно 15–16% річних, розрахунок за ставкою 15,5%)\n- **Оподаткування:** 0% (дохід фізичної особи не оподатковується ПДФО та військовим збором).\n- **Очікуваний чистий дохід:** **105 546,42 грн**\n- **Податок:** 0 грн\n- **Сума наприкінці строку:** **205 546,42 грн**\n- *Примітка:* ставка 15–16% є орієнтовною і не гарантується на весь п’ятирічний строк (залежить від умов випуску/реінвестування).\n\n### 3. Акції Apple (AAPL)\n- **Сума інвестиції:** 100 000 грн ≈ **$2 392,34** (за курсом 0,023923 USD за 1 грн; ціна акції — $248,50).\n- **Дохідність для розрахунку:** 18,2% річних (середня річна дохідність за останні 5 років). Додатково є дивідендна дохідність 0,4%.\n- **Оподаткування:** прибуток від продажу — 23% (18% ПДФО + 5% військового збору). Дивіденди оподатковуються в Україні за ставкою 9% ПДФО + 5% військового збору, а в США утримується 15% за наявності форми W-8BEN (можливість зарахування залежить від документального підтвердження).\n- **Очікуваний чистий дохід (за розрахунком на базі 18,2% і податку 23%):** **$2 408,02**\n- **Податок:** $719,28\n- **Сума наприкінці строку:** **$4 800,36**\n\n---\n\n### Короткий висновок та ризики\n- **Серед гривневих інструментів** ОВДП суттєво випереджають банківський депозит (105 546,42 грн проти 55 563,77 грн чистого доходу) завдяки вищій ставці та відсутності податків.\n- **Акції Apple** мають найвищий потенціал доходу та захищають від девальвації гривні, оскільки актив номінований у доларах США. Проте інвестиція в акції несе ринковий ризик: середня дохідність за минулі 5 років (18,2%) не гарантує аналогічного результату в майбутньому, а підсумковий результат у гривні також залежатиме від валютного курсу через 5 років.",
+    "summary": {
+      "llm_calls": 19,
+      "tool_calls": 6,
+      "tools_used": [
+        "knowledge_search",
+        "stock_price",
+        "currency_rate",
+        "compound_interest",
+        "compound_interest",
+        "compound_interest"
+      ],
+      "tool_errors": 0,
+      "tokens_in": 31802,
+      "tokens_out": 5466,
+      "tokens_by_model": {
+        "google/gemini-4-neon": {
+          "input": 8426,
+          "output": 4498
+        },
+        "openai/gpt-6-luna": {
+          "input": 23376,
+          "output": 968
+        }
+      },
+      "elapsed_sec": 66.81
+    },
+    "steps": [
+      {
+        "timestamp": "2026-12-20T11:52:30.511+00:00",
+        "node": "planner",
+        "model": "google/gemini-4-neon",
+        "duration_sec": 12.385,
+        "tokens": {
+          "input": 557,
+          "output": 1172
+        },
+        "attempts": 1,
+        "plan": [
+          "Знайти актуальну дохідність ОВДП та ставки оподаткування доходів для банківських депозитів, ОВДП та акцій іноземних компаній в Україні. [tool: knowledge_search]",
+          "Отримати поточну ціну та середню річну дохідність акцій Apple (AAPL) за останні 5 років. [tool: stock_price]",
+          "Конвертувати 100 000 грн у долари США (USD) за поточним курсом для оцінки суми інвестиції в акції Apple. [tool: currency_rate]",
+          "Порахувати очікуваний дохід від банківського депозиту на суму 100 000 грн строком на 5 років під 12% річних з урахуванням податку на депозити (з кроку 1). [tool: compound_interest]",
+          "Порахувати очікуваний дохід від інвестиції 100 000 грн в ОВДП строком на 5 років за ставкою дохідності та правилами оподаткування ОВДП (з кроку 1). [tool: compound_interest]",
+          "Порахувати очікуваний дохід від інвестиції в акції Apple (сума в USD з кроку 3) строком на 5 років за середньою 5-річною дохідністю (з кроку 2) з урахуванням податку на інвестиційний прибуток (з кроку 1). [tool: compound_interest]"
+        ],
+        "reasoning": "Спершу збираємо відсутні параметри (ставки ОВДП, податки, дохідність акцій Apple та курс валют), а потім послідовно розраховуємо очікуваний дохід для кожного з трьох інструментів з урахуванням податків."
+      },
+      {
+        "timestamp": "2026-12-20T11:52:33.933+00:00",
+        "node": "executor",
+        "step": 1,
+        "description": "Знайти актуальну дохідність ОВДП та ставки оподаткування доходів для банківських депозитів, ОВДП та акцій іноземних компаній в Україні. [tool: knowledge_search]",
+        "result": "- **ОВДП у гривні:** орієнтовно **15–16% річних** за наведеними даними; дохід фізособи **не оподатковується ПДФО та військовим збором**.\n- **Банківський депозит:** проценти оподатковуються **18% ПДФО + 5% військового збору** (разом 23%).\n- **Акції іноземних компаній:** прибуток від продажу оподатковується **18% ПДФО + 5% військового збору**; дивіденди — **9% ПДФО + 5% військового збору** в Україні. Для дивідендів американських компаній джерело також зазначає утримання **15% у США** за наявності W‑8BEN; можливість зарахування цього податку в Україні залежить від документального підтвердження.\n\nДохідність ОВДП у результаті пошуку наведена як орієнтовна для 2026 року, а не як гарантована ставка на весь п’ятирічний строк.",
+        "duration_sec": 3.42,
+        "stop_reason": "final_answer",
+        "inner_steps": [
+          {
+            "timestamp": "2026-12-20T11:52:31.605+00:00",
+            "step": 1,
+            "node": "agent",
+            "model": "openai/gpt-6-luna",
+            "duration_sec": 1.092,
+            "tokens": {
+              "input": 1296,
+              "output": 76
+            },
+            "tool_calls": [
+              {
+                "name": "knowledge_search",
+                "args": {
+                  "query": "Актуальна дохідність ОВДП для фізичних осіб в Україні; ставки податку на проценти за банківськими депозитами, доходи від ОВДП і доходи/дивіденди від акцій іноземних компаній",
+                  "k": 5
+                }
+              }
+            ]
+          },
+          {
+            "timestamp": "2026-12-20T11:52:31.689+00:00",
+            "step": 1,
+            "node": "tools",
+            "tool": "knowledge_search",
+            "status": "ok",
+            "output": "{\"status\": \"ok\", \"data\": {\"query\": \"Актуальна дохідність ОВДП для фізичних осіб в Україні; ставки податку на проценти за банківськими депозитами, доходи від ОВДП і доходи/дивіденди від акцій іноземних компаній\", \"results\": [{\"title\": \"ОВДП чи S&P 500: що вигідніше у 2026\", \"url\": \"https://stocks.com.ua/guides/ovdp-chy-sp500\", \"score\": 0.886, \"content\": \"ОВДП чи S&P 500: що вигідніше у 2026\\n\\n## Що це за інструменти\\n\\n|  | ОВДП у гривні | S&P 500 (ETF) |\\n| Дохідність зараз | ~15–16% річних, фіксована на строк | історично ~10% на рік у доларах, щороку по-різному |\\n| Валюта | гривня | долар |\\n| Податок для фізособи | не оподатковується | ПДФО 18% + військовий збір 5% з прибутку при продажу |\\n| Ризик | девальвація гривні, кредитний ризик держави | падіння ринку на 20–50% у кризи |\\n| Де ",
+            "duration_sec": 0.083
+          },
+          {
+            "timestamp": "2026-12-20T11:52:33.931+00:00",
+            "step": 2,
+            "node": "agent",
+            "model": "openai/gpt-6-luna",
+            "duration_sec": 2.241,
+            "tokens": {
+              "input": 3016,
+              "output": 253
+            },
+            "tool_calls": [],
+            "answer": "- **ОВДП у гривні:** орієнтовно **15–16% річних** за наведеними даними; дохід фізособи **не оподатковується ПДФО та військовим збором**.\n- **Банківський депозит:** проценти оподатковуються **18% ПДФО + 5% військового збору** (разом 23%).\n- **Акції іноземних компаній:** прибуток від продажу оподатковується **18% ПДФО + 5% військового збору**; дивіденди — **9% ПДФО + 5% військового збору** в Україні. Для дивідендів американських компаній джерело також зазначає утримання **15% у США** за наявності W‑8BEN; можливість зарахування цього податку в Україні залежить від документального підтвердження.\n\nДохідність ОВДП у результаті пошуку наведена як орієнтовна для 2026 року, а не як гарантована ставка на весь п’ятирічний строк."
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-20T11:52:38.867+00:00",
+        "node": "replanner",
+        "model": "google/gemini-4-neon",
+        "duration_sec": 4.933,
+        "tokens": {
+          "input": 1089,
+          "output": 371
+        },
+        "attempts": 1,
+        "action": "continue",
+        "proposed": "continue",
+        "reasoning": "Перший крок успішно виконано, отримано актуальні дані щодо дохідності ОВДП та ставок оподаткування. Решта плану є логічною та необхідною для проведення всіх розрахунків."
+      },
+      {
+        "timestamp": "2026-12-20T11:52:40.261+00:00",
+        "node": "executor",
+        "step": 2,
+        "description": "Отримати поточну ціну та середню річну дохідність акцій Apple (AAPL) за останні 5 років. [tool: stock_price]",
+        "result": "**Apple (AAPL):** поточна ціна — **$248,50** за акцію; середня річна дохідність за останні 5 років — **18,2%**. Дивідендна дохідність — **0,4%**. Дані на **20.12.2026**.",
+        "duration_sec": 1.392,
+        "stop_reason": "final_answer",
+        "inner_steps": [
+          {
+            "timestamp": "2026-12-20T11:52:39.425+00:00",
+            "step": 1,
+            "node": "agent",
+            "model": "openai/gpt-6-luna",
+            "duration_sec": 0.556,
+            "tokens": {
+              "input": 1579,
+              "output": 19
+            },
+            "tool_calls": [
+              {
+                "name": "stock_price",
+                "args": {
+                  "ticker": "AAPL"
+                }
+              }
+            ]
+          },
+          {
+            "timestamp": "2026-12-20T11:52:39.431+00:00",
+            "step": 1,
+            "node": "tools",
+            "tool": "stock_price",
+            "status": "ok",
+            "output": "{\"status\": \"ok\", \"data\": {\"ticker\": \"AAPL\", \"name\": \"Apple\", \"price_usd\": 248.5, \"avg_return_5y\": 18.2, \"dividend_yield\": 0.4, \"currency\": \"USD\", \"as_of\": \"2026-12-20\"}}",
+            "duration_sec": 0.003
+          },
+          {
+            "timestamp": "2026-12-20T11:52:40.259+00:00",
+            "step": 2,
+            "node": "agent",
+            "model": "openai/gpt-6-luna",
+            "duration_sec": 0.827,
+            "tokens": {
+              "input": 1682,
+              "output": 77
+            },
+            "tool_calls": [],
+            "answer": "**Apple (AAPL):** поточна ціна — **$248,50** за акцію; середня річна дохідність за останні 5 років — **18,2%**. Дивідендна дохідність — **0,4%**. Дані на **20.12.2026**."
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-20T11:52:46.034+00:00",
+        "node": "replanner",
+        "model": "google/gemini-4-neon",
+        "duration_sec": 5.772,
+        "tokens": {
+          "input": 1163,
+          "output": 350
+        },
+        "attempts": 1,
+        "action": "continue",
+        "proposed": "continue",
+        "reasoning": "Перші два кроки успішно надали необхідні дані про податки, ставки ОВДП та параметри акцій Apple. План актуальний, тому продовжуємо з конвертацією валюти та подальшими розрахунками дохідності."
+      },
+      {
+        "timestamp": "2026-12-20T11:52:47.455+00:00",
+        "node": "executor",
+        "step": 3,
+        "description": "Конвертувати 100 000 грн у долари США (USD) за поточним курсом для оцінки суми інвестиції в акції Apple. [tool: currency_rate]",
+        "result": "**100 000 грн ≈ 2 392,34 USD** за курсом **0,023923 USD за 1 грн** станом на **20.12.2026**.",
+        "duration_sec": 1.419,
+        "stop_reason": "final_answer",
+        "inner_steps": [
+          {
+            "timestamp": "2026-12-20T11:52:46.768+00:00",
+            "step": 1,
+            "node": "agent",
+            "model": "openai/gpt-6-luna",
+            "duration_sec": 0.732,
+            "tokens": {
+              "input": 1696,
+              "output": 28
+            },
+            "tool_calls": [
+              {
+                "name": "currency_rate",
+                "args": {
+                  "base": "UAH",
+                  "target": "USD",
+                  "amount": 100000
+                }
+              }
+            ]
+          },
+          {
+            "timestamp": "2026-12-20T11:52:46.773+00:00",
+            "step": 1,
+            "node": "tools",
+            "tool": "currency_rate",
+            "status": "ok",
+            "output": "{\"status\": \"ok\", \"data\": {\"base\": \"UAH\", \"target\": \"USD\", \"rate\": 0.023923, \"as_of\": \"2026-12-20\", \"amount\": 100000.0, \"converted_amount\": 2392.34}}",
+            "duration_sec": 0.002
+          },
+          {
+            "timestamp": "2026-12-20T11:52:47.451+00:00",
+            "step": 2,
+            "node": "agent",
+            "model": "openai/gpt-6-luna",
+            "duration_sec": 0.677,
+            "tokens": {
+              "input": 1797,
+              "output": 45
+            },
+            "tool_calls": [],
+            "answer": "**100 000 грн ≈ 2 392,34 USD** за курсом **0,023923 USD за 1 грн** станом на **20.12.2026**."
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-20T11:52:51.855+00:00",
+        "node": "replanner",
+        "model": "google/gemini-4-neon",
+        "duration_sec": 4.399,
+        "tokens": {
+          "input": 1218,
+          "output": 368
+        },
+        "attempts": 1,
+        "action": "continue",
+        "proposed": "continue",
+        "reasoning": "Усі вхідні дані (ставки, податки, ціна та дохідність Apple, курс валют) успішно зібрані. План іде добре, тепер потрібно виконати залишені кроки з розрахунку очікуваного доходу для кожного з трьох варіантів."
+      },
+      {
+        "timestamp": "2026-12-20T11:52:53.623+00:00",
+        "node": "executor",
+        "step": 4,
+        "description": "Порахувати очікуваний дохід від банківського депозиту на суму 100 000 грн строком на 5 років під 12% річних з урахуванням податку на депозити (з кроку 1). [tool: compound_interest]",
+        "result": "Банківський депозит на **100 000 грн** під **12% річних** на **5 років**, із податком **23%**, який утримується з кожного нарахування:\n\n- **Чистий дохід:** 55 563,77 грн  \n- **Податок:** 16 596,97 грн  \n- **Сума наприкінці строку:** 155 563,77 грн",
+        "duration_sec": 1.768,
+        "stop_reason": "final_answer",
+        "inner_steps": [
+          {
+            "timestamp": "2026-12-20T11:52:52.542+00:00",
+            "step": 1,
+            "node": "agent",
+            "model": "openai/gpt-6-luna",
+            "duration_sec": 0.686,
+            "tokens": {
+              "input": 1800,
+              "output": 44
+            },
+            "tool_calls": [
+              {
+                "name": "compound_interest",
+                "args": {
+                  "principal": 100000,
+                  "rate": 12,
+                  "years": 5,
+                  "frequency": "annual",
+                  "tax_rate": 23,
+                  "tax_timing": "each_period"
+                }
+              }
+            ]
+          },
+          {
+            "timestamp": "2026-12-20T11:52:52.544+00:00",
+            "step": 1,
+            "node": "tools",
+            "tool": "compound_interest",
+            "status": "ok",
+            "output": "{\"status\": \"ok\", \"data\": {\"principal\": 100000.0, \"rate\": 12.0, \"years\": 5, \"frequency\": \"annual\", \"tax_rate\": 23.0, \"tax_timing\": \"each_period\", \"gross_income\": 72160.74, \"tax\": 16596.97, \"net_income\": 55563.77, \"final_amount\": 155563.77, \"effective_annual_rate\": 12.0}}",
+            "duration_sec": 0.001
+          },
+          {
+            "timestamp": "2026-12-20T11:52:53.623+00:00",
+            "step": 2,
+            "node": "agent",
+            "model": "openai/gpt-6-luna",
+            "duration_sec": 1.079,
+            "tokens": {
+              "input": 1962,
+              "output": 97
+            },
+            "tool_calls": [],
+            "answer": "Банківський депозит на **100 000 грн** під **12% річних** на **5 років**, із податком **23%**, який утримується з кожного нарахування:\n\n- **Чистий дохід:** 55 563,77 грн  \n- **Податок:** 16 596,97 грн  \n- **Сума наприкінці строку:** 155 563,77 грн"
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-20T11:52:58.947+00:00",
+        "node": "replanner",
+        "model": "google/gemini-4-neon",
+        "duration_sec": 5.323,
+        "tokens": {
+          "input": 1330,
+          "output": 343
+        },
+        "attempts": 1,
+        "action": "continue",
+        "proposed": "continue",
+        "reasoning": "Розрахунок депозиту виконано успішно, тепер потрібно виконати решту кроків плану — порахувати очікуваний дохід для ОВДП та акцій Apple."
+      },
+      {
+        "timestamp": "2026-12-20T11:53:01.519+00:00",
+        "node": "executor",
+        "step": 5,
+        "description": "Порахувати очікуваний дохід від інвестиції 100 000 грн в ОВДП строком на 5 років за ставкою дохідності та правилами оподаткування ОВДП (з кроку 1). [tool: compound_interest]",
+        "result": "**ОВДП:** за розрахункової дохідності **15,5% річних** на 5 років і без оподаткування:\n\n- Очікуваний дохід: **105 546,42 грн**\n- Податок: **0 грн**\n- Сума наприкінці строку: **205 546,42 грн**\n\nСтавка 15,5% — середина наведеної орієнтовної оцінки 15–16%; вона не гарантується на весь п’ятирічний строк.",
+        "duration_sec": 2.572,
+        "stop_reason": "final_answer",
+        "inner_steps": [
+          {
+            "timestamp": "2026-12-20T11:52:59.696+00:00",
+            "step": 1,
+            "node": "agent",
+            "model": "openai/gpt-6-luna",
+            "duration_sec": 0.748,
+            "tokens": {
+              "input": 1952,
+              "output": 46
+            },
+            "tool_calls": [
+              {
+                "name": "compound_interest",
+                "args": {
+                  "principal": 100000,
+                  "rate": 15.5,
+                  "years": 5,
+                  "frequency": "annual",
+                  "tax_rate": 0,
+                  "tax_timing": "at_end"
+                }
+              }
+            ]
+          },
+          {
+            "timestamp": "2026-12-20T11:52:59.697+00:00",
+            "step": 1,
+            "node": "tools",
+            "tool": "compound_interest",
+            "status": "ok",
+            "output": "{\"status\": \"ok\", \"data\": {\"principal\": 100000.0, \"rate\": 15.5, \"years\": 5, \"frequency\": \"annual\", \"tax_rate\": 0.0, \"tax_timing\": \"at_end\", \"gross_income\": 105546.42, \"tax\": 0.0, \"net_income\": 105546.42, \"final_amount\": 205546.42, \"effective_annual_rate\": 15.5}}",
+            "duration_sec": 0.001
+          },
+          {
+            "timestamp": "2026-12-20T11:53:01.518+00:00",
+            "step": 2,
+            "node": "agent",
+            "model": "openai/gpt-6-luna",
+            "duration_sec": 1.821,
+            "tokens": {
+              "input": 2115,
+              "output": 123
+            },
+            "tool_calls": [],
+            "answer": "**ОВДП:** за розрахункової дохідності **15,5% річних** на 5 років і без оподаткування:\n\n- Очікуваний дохід: **105 546,42 грн**\n- Податок: **0 грн**\n- Сума наприкінці строку: **205 546,42 грн**\n\nСтавка 15,5% — середина наведеної орієнтовної оцінки 15–16%; вона не гарантується на весь п’ятирічний строк."
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-20T11:53:07.802+00:00",
+        "node": "replanner",
+        "model": "google/gemini-4-neon",
+        "duration_sec": 6.283,
+        "tokens": {
+          "input": 1461,
+          "output": 382
+        },
+        "attempts": 1,
+        "action": "continue",
+        "proposed": "continue",
+        "reasoning": "Розрахунки для депозиту та ОВДП успішно виконані, залишилося порахувати очікуваний дохід від інвестиції в акції Apple."
+      },
+      {
+        "timestamp": "2026-12-20T11:53:09.841+00:00",
+        "node": "executor",
+        "step": 6,
+        "description": "Порахувати очікуваний дохід від інвестиції в акції Apple (сума в USD з кроку 3) строком на 5 років за середньою 5-річною дохідністю (з кроку 2) з урахуванням податку на інвестиційний прибуток (з кроку 1). [tool: compound_interest]",
+        "result": "**Акції Apple (AAPL):** інвестиція **$2 392,34** на 5 років за середньою річною дохідністю **18,2%**. За результатом розрахунку з податком **23%** на прибуток:\n\n- Очікуваний чистий дохід: **$2 408,02**\n- Податок: **$719,28**\n- Сума наприкінці строку: **$4 800,36**",
+        "duration_sec": 2.039,
+        "stop_reason": "final_answer",
+        "inner_steps": [
+          {
+            "timestamp": "2026-12-20T11:53:08.517+00:00",
+            "step": 1,
+            "node": "agent",
+            "model": "openai/gpt-6-luna",
+            "duration_sec": 0.714,
+            "tokens": {
+              "input": 2158,
+              "output": 48
+            },
+            "tool_calls": [
+              {
+                "name": "compound_interest",
+                "args": {
+                  "principal": 2392.34,
+                  "rate": 18.2,
+                  "years": 5,
+                  "frequency": "annual",
+                  "tax_rate": 23,
+                  "tax_timing": "at_end"
+                }
+              }
+            ]
+          },
+          {
+            "timestamp": "2026-12-20T11:53:08.521+00:00",
+            "step": 1,
+            "node": "tools",
+            "tool": "compound_interest",
+            "status": "ok",
+            "output": "{\"status\": \"ok\", \"data\": {\"principal\": 2392.34, \"rate\": 18.2, \"years\": 5, \"frequency\": \"annual\", \"tax_rate\": 23.0, \"tax_timing\": \"at_end\", \"gross_income\": 3127.29, \"tax\": 719.28, \"net_income\": 2408.02, \"final_amount\": 4800.36, \"effective_annual_rate\": 18.2}}",
+            "duration_sec": 0.002
+          },
+          {
+            "timestamp": "2026-12-20T11:53:09.839+00:00",
+            "step": 2,
+            "node": "agent",
+            "model": "openai/gpt-6-luna",
+            "duration_sec": 1.317,
+            "tokens": {
+              "input": 2323,
+              "output": 112
+            },
+            "tool_calls": [],
+            "answer": "**Акції Apple (AAPL):** інвестиція **$2 392,34** на 5 років за середньою річною дохідністю **18,2%**. За результатом розрахунку з податком **23%** на прибуток:\n\n- Очікуваний чистий дохід: **$2 408,02**\n- Податок: **$719,28**\n- Сума наприкінці строку: **$4 800,36**"
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-20T11:53:24.938+00:00",
+        "node": "replanner",
+        "model": "google/gemini-4-neon",
+        "duration_sec": 15.096,
+        "tokens": {
+          "input": 1608,
+          "output": 1512
+        },
+        "attempts": 1,
+        "action": "finish",
+        "proposed": "finish",
+        "reasoning": "Усі кроки плану успішно виконано, зібрано всі необхідні дані щодо ставок, податків, курсів та розрахунків очікуваного доходу для кожного з трьох інструментів. Можна формувати фінальну відповідь клієнту."
+      }
+    ]
+  },
+  {
+    "run_id": "pe-unknown-ticker",
+    "agent": "plan_execute",
+    "timestamp": "2026-12-20T11:54:11.335+00:00",
+    "query": "Порівняй, скільки дасть 50 000 грн за 3 роки в акціях Tesla і на депозиті під 13% річних.",
+    "models": {
+      "planner": "google/gemini-4-neon",
+      "executor": "openai/gpt-6-luna",
+      "replanner": "google/gemini-4-neon"
+    },
+    "replans": 2,
+    "stop_reason": "finish",
+    "final_answer": "Ось результати порівняння для суми **50 000 грн на 3 роки**:\n\n### 1. Банківський депозит (13% річних)\n- **Підсумкова сума:** **72 144,85 грн** (із щорічною капіталізацією, без урахування податків).\n- **Дохід:** **22 144,85 грн**.\n- **Податки:** у нашій базі знань немає підтвердженої актуальної ставки податку на депозитні проценти, тому сума наведена без урахування оподаткування.\n\n### 2. Акції Tesla (TSLA)\n- Розрахувати очікувану суму для акцій Tesla наразі **неможливо**, оскільки тікер **TSLA** відсутній у нашій базі котирувань (доступні лише **AAPL, MSFT, NVDA, KO та VOO**).\n- **Податки на акції в Україні** (за даними бази знань):\n  - прибуток від продажу акцій: **18% ПДФО + 5% військового збору** з інвестиційного прибутку;\n  - дивіденди іноземних компаній: **9% ПДФО + 5% військового збору**.\n  *(Правила оподаткування можуть змінюватися, тому ставки варто перевірити перед декларуванням.)*\n\n### Коротко про ризики\nБанківський депозит забезпечує прогнозовану фіксовану дохідність, тоді як акції окремої компанії не гарантують прибутку та пов'язані з ринковими ризиками.\n\nЯкщо бажаєте, я можу зробити повне порівняння депозиту з одним із доступних активів: **AAPL, MSFT, NVDA, KO або VOO**.",
+    "summary": {
+      "llm_calls": 10,
+      "tool_calls": 3,
+      "tools_used": [
+        "knowledge_search",
+        "stock_price",
+        "compound_interest"
+      ],
+      "tool_errors": 1,
+      "tokens_in": 13633,
+      "tokens_out": 4202,
+      "tokens_by_model": {
+        "google/gemini-4-neon": {
+          "input": 3142,
+          "output": 3789
+        },
+        "openai/gpt-6-luna": {
+          "input": 10491,
+          "output": 413
+        }
+      },
+      "elapsed_sec": 46.39
+    },
+    "steps": [
+      {
+        "timestamp": "2026-12-20T11:53:35.564+00:00",
+        "node": "planner",
+        "model": "google/gemini-4-neon",
+        "duration_sec": 10.618,
+        "tokens": {
+          "input": 530,
+          "output": 1225
+        },
+        "attempts": 1,
+        "plan": [
+          "Знайти актуальні ставки податків в Україні на дохід від банківських депозитів та на інвестиційний дохід від акцій. [tool: knowledge_search]",
+          "Отримати поточну ціну та середню річну дохідність акцій Tesla (TSLA) за останні 5 років. [tool: stock_price]",
+          "Розрахувати підсумкову суму для депозиту 50 000 грн на 3 роки під 13% річних з урахуванням податку на дохід від депозитів, отриманого на кроці 1. [tool: compound_interest]",
+          "Розрахувати підсумкову суму для інвестиції 50 000 грн в акції Tesla на 3 роки, використовуючи середню 5-річну дохідність з кроку 2 та податок на інвестиційний дохід з кроку 1. [tool: compound_interest]"
+        ],
+        "reasoning": "Для коректного порівняння спочатку потрібно дізнатися податкові ставки для обох інструментів та історичну дохідність акцій Tesla, а потім обчислити підсумкові суми через складні відсотки."
+      },
+      {
+        "timestamp": "2026-12-20T11:53:38.217+00:00",
+        "node": "executor",
+        "step": 1,
+        "description": "Знайти актуальні ставки податків в Україні на дохід від банківських депозитів та на інвестиційний дохід від акцій. [tool: knowledge_search]",
+        "result": "За результатом пошуку в базі знань:\n\n- **Банківський депозит:** у знайдених матеріалах немає ставки податку на депозитні проценти. Тому її тут не можу підтвердити.\n- **Прибуток від продажу акцій:** **18% ПДФО + 5% військового збору** з інвестиційного прибутку.\n- **Дивіденди іноземних компаній:** **9% ПДФО + 5% військового збору**.\n\nДжерело в базі знань зазначає, що правила змінюються, тож ставки варто перевірити перед декларуванням.",
+        "duration_sec": 2.651,
+        "stop_reason": "final_answer",
+        "inner_steps": [
+          {
+            "timestamp": "2026-12-20T11:53:36.581+00:00",
+            "step": 1,
+            "node": "agent",
+            "model": "openai/gpt-6-luna",
+            "duration_sec": 1.014,
+            "tokens": {
+              "input": 1260,
+              "output": 78
+            },
+            "tool_calls": [
+              {
+                "name": "knowledge_search",
+                "args": {
+                  "query": "Україна актуальні ставки податків на проценти за банківськими депозитами ПДФО військовий збір, та інвестиційний прибуток від продажу акцій ПДФО військовий збір; ставки податків",
+                  "k": 5
+                }
+              }
+            ]
+          },
+          {
+            "timestamp": "2026-12-20T11:53:36.732+00:00",
+            "step": 1,
+            "node": "tools",
+            "tool": "knowledge_search",
+            "status": "ok",
+            "output": "{\"status\": \"ok\", \"data\": {\"query\": \"Україна актуальні ставки податків на проценти за банківськими депозитами ПДФО військовий збір, та інвестиційний прибуток від продажу акцій ПДФО військовий збір; ставки податків\", \"results\": [{\"title\": \"Декларація з Interactive Brokers за 2026 рік\", \"url\": \"https://stocks.com.ua/guides/deklaratsiya-interactive-brokers\", \"score\": 0.873, \"content\": \"Декларація з Interactive Brokers за 2026 рік\\n\\n## Що декларувати, а що ні\\n\\n| Що сталося за рік | Чи декларувати | Податок в Україні |\\n| Купили акції чи ETF і тримаєте | ні | немає |\\n| Продали з прибутком | так, інвестиційний прибуток | 18% ПДФО + 5% ВЗ з прибутку в гривні |\\n| Продали зі збитком | так, щоб перенести збиток | немає; збиток зменшує прибуток наступних років |\\n| Дивіденди від американських ком",
+            "duration_sec": 0.149
+          },
+          {
+            "timestamp": "2026-12-20T11:53:38.214+00:00",
+            "step": 2,
+            "node": "agent",
+            "model": "openai/gpt-6-luna",
+            "duration_sec": 1.482,
+            "tokens": {
+              "input": 3004,
+              "output": 151
+            },
+            "tool_calls": [],
+            "answer": "За результатом пошуку в базі знань:\n\n- **Банківський депозит:** у знайдених матеріалах немає ставки податку на депозитні проценти. Тому її тут не можу підтвердити.\n- **Прибуток від продажу акцій:** **18% ПДФО + 5% військового збору** з інвестиційного прибутку.\n- **Дивіденди іноземних компаній:** **9% ПДФО + 5% військового збору**.\n\nДжерело в базі знань зазначає, що правила змінюються, тож ставки варто перевірити перед декларуванням."
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-20T11:53:49.470+00:00",
+        "node": "replanner",
+        "model": "google/gemini-4-neon",
+        "duration_sec": 11.253,
+        "tokens": {
+          "input": 823,
+          "output": 1055
+        },
+        "attempts": 1,
+        "action": "replan",
+        "proposed": "replan",
+        "reasoning": "У базі знань не знайдено ставку податку на дохід від банківських депозитів, тому крок розрахунку депозиту потрібно скоригувати (рахувати до оподаткування), а для акцій зафіксувати знайдену ставку 23%.",
+        "updated_plan": [
+          "Отримати поточну ціну та середню річну дохідність акцій Tesla (TSLA) за останні 5 років. [tool: stock_price]",
+          "Розрахувати підсумкову суму для депозиту 50 000 грн на 3 роки під 13% річних без урахування податку (оскільки ставка податку на депозити відсутня в базі знань). [tool: compound_interest]",
+          "Розрахувати підсумкову суму для інвестиції 50 000 грн в акції Tesla на 3 роки, використовуючи середню 5-річну дохідність та податок на інвестиційний прибуток 23% (18% ПДФО + 5% військового збору). [tool: compound_interest]"
+        ]
+      },
+      {
+        "timestamp": "2026-12-20T11:53:50.920+00:00",
+        "node": "executor",
+        "step": 2,
+        "description": "Отримати поточну ціну та середню річну дохідність акцій Tesla (TSLA) за останні 5 років. [tool: stock_price]",
+        "result": "Не вдалося отримати котирування: інструмент повернув помилку **«Тікер TSLA не знайдено»**. У базі доступні лише AAPL, MSFT, NVDA, KO та VOO.",
+        "duration_sec": 1.449,
+        "stop_reason": "final_answer",
+        "inner_steps": [
+          {
+            "timestamp": "2026-12-20T11:53:50.144+00:00",
+            "step": 1,
+            "node": "agent",
+            "model": "openai/gpt-6-luna",
+            "duration_sec": 0.671,
+            "tokens": {
+              "input": 1441,
+              "output": 19
+            },
+            "tool_calls": [
+              {
+                "name": "stock_price",
+                "args": {
+                  "ticker": "TSLA"
+                }
+              }
+            ]
+          },
+          {
+            "timestamp": "2026-12-20T11:53:50.148+00:00",
+            "step": 1,
+            "node": "tools",
+            "tool": "stock_price",
+            "status": "error",
+            "output": "{\"status\": \"error\", \"error\": \"Тікер TSLA не знайдено. Доступні: AAPL, MSFT, NVDA, KO, VOO\"}",
+            "duration_sec": 0.002
+          },
+          {
+            "timestamp": "2026-12-20T11:53:50.918+00:00",
+            "step": 2,
+            "node": "agent",
+            "model": "openai/gpt-6-luna",
+            "duration_sec": 0.769,
+            "tokens": {
+              "input": 1509,
+              "output": 55
+            },
+            "tool_calls": [],
+            "answer": "Не вдалося отримати котирування: інструмент повернув помилку **«Тікер TSLA не знайдено»**. У базі доступні лише AAPL, MSFT, NVDA, KO та VOO."
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-20T11:53:58.384+00:00",
+        "node": "replanner",
+        "model": "google/gemini-4-neon",
+        "duration_sec": 7.462,
+        "tokens": {
+          "input": 885,
+          "output": 575
+        },
+        "attempts": 1,
+        "action": "replan",
+        "proposed": "replan",
+        "reasoning": "Тікер TSLA відсутній у базі даних, тому розрахунок дохідності акцій Tesla неможливий. Потрібно прибрати крок розрахунку для Tesla і виконати лише розрахунок депозиту, щоб надати клієнту доступні дані та пояснити обмеження.",
+        "updated_plan": [
+          "Розрахувати підсумкову суму для депозиту 50 000 грн на 3 роки під 13% річних без урахування податку (оскільки ставка податку на депозити відсутня в базі знань). [tool: compound_interest]"
+        ]
+      },
+      {
+        "timestamp": "2026-12-20T11:54:00.264+00:00",
+        "node": "executor",
+        "step": 3,
+        "description": "Розрахувати підсумкову суму для депозиту 50 000 грн на 3 роки під 13% річних без урахування податку (оскільки ставка податку на депозити відсутня в базі знань). [tool: compound_interest]",
+        "result": "За 3 роки депозит у 50 000 грн під 13% річних із щорічною капіталізацією, без урахування податку, дасть **72 144,85 грн**. Дохід — **22 144,85 грн**.",
+        "duration_sec": 1.88,
+        "stop_reason": "final_answer",
+        "inner_steps": [
+          {
+            "timestamp": "2026-12-20T11:53:59.241+00:00",
+            "step": 1,
+            "node": "agent",
+            "model": "openai/gpt-6-luna",
+            "duration_sec": 0.855,
+            "tokens": {
+              "input": 1558,
+              "output": 44
+            },
+            "tool_calls": [
+              {
+                "name": "compound_interest",
+                "args": {
+                  "principal": 50000,
+                  "rate": 13,
+                  "years": 3,
+                  "frequency": "annual",
+                  "tax_rate": 0,
+                  "tax_timing": "each_period"
+                }
+              }
+            ]
+          },
+          {
+            "timestamp": "2026-12-20T11:53:59.244+00:00",
+            "step": 1,
+            "node": "tools",
+            "tool": "compound_interest",
+            "status": "ok",
+            "output": "{\"status\": \"ok\", \"data\": {\"principal\": 50000.0, \"rate\": 13.0, \"years\": 3, \"frequency\": \"annual\", \"tax_rate\": 0.0, \"tax_timing\": \"each_period\", \"gross_income\": 22144.85, \"tax\": 0.0, \"net_income\": 22144.85, \"final_amount\": 72144.85, \"effective_annual_rate\": 13.0}}",
+            "duration_sec": 0.001
+          },
+          {
+            "timestamp": "2026-12-20T11:54:00.264+00:00",
+            "step": 2,
+            "node": "agent",
+            "model": "openai/gpt-6-luna",
+            "duration_sec": 1.019,
+            "tokens": {
+              "input": 1719,
+              "output": 66
+            },
+            "tool_calls": [],
+            "answer": "За 3 роки депозит у 50 000 грн під 13% річних із щорічною капіталізацією, без урахування податку, дасть **72 144,85 грн**. Дохід — **22 144,85 грн**."
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-20T11:54:11.334+00:00",
+        "node": "replanner",
+        "model": "google/gemini-4-neon",
+        "duration_sec": 11.069,
+        "tokens": {
+          "input": 904,
+          "output": 934
+        },
+        "attempts": 1,
+        "action": "finish",
+        "proposed": "finish",
+        "reasoning": "Усі кроки плану виконано. Дані щодо депозиту та податків отримано, а відсутність тікера TSLA у базі котирувань зафіксовано, тому надаємо клієнту чесну фінальну відповідь із наявними числами."
+      }
+    ]
+  },
+  {
+    "run_id": "memory-1",
+    "agent": "react",
+    "timestamp": "2026-12-20T11:54:18.699+00:00",
+    "query": "Мене звати Андрій. Маю 200 000 грн, які готовий відкласти на 3 роки.",
+    "models": "google/gemini-4-neon",
+    "stop_reason": "final_answer",
+    "final_answer": "Привіт, Андрію!\n\nЩоб зробити точні розрахунки для ваших **200 000 грн на 3 роки**, уточніть, будь ласка, які варіанти вам цікаво порівняти:\n\n1. **Гривневий депозит або ОВДП** — підкажіть орієнтовну річну ставку, яка вас цікавить (і чи враховувати податок для депозиту: 18% ПДФО + 5% військовий збір; для ОВДП податок 0%).\n2. **Валюта (USD / EUR)** — можемо перерахувати 200 000 грн за поточним курсом і порахувати дохідність у валюті.\n3. **Акції або ETF (наприклад, S&P 500 — SPY / VOO, або окремі компанії)** — можу взяти їхню історичну дохідність і змоделювати результат за 3 роки.\n4. **Інфляція** — якщо хочете, одразу перерахуємо майбутню суму в сьогоднішні гроші з урахуванням обраного рівня інфляції.\n\nНапишіть, які варіанти чи ставки порахувати, і я зроблю порівняння з конкретними цифрами.",
+    "summary": {
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "tools_used": [],
+      "tool_errors": 0,
+      "tokens_in": 1368,
+      "tokens_out": 512,
+      "tokens_by_model": {
+        "google/gemini-4-neon": {
+          "input": 1368,
+          "output": 512
+        }
+      },
+      "elapsed_sec": 7.35
+    },
+    "steps": [
+      {
+        "timestamp": "2026-12-20T11:54:18.696+00:00",
+        "step": 1,
+        "node": "agent",
+        "model": "google/gemini-4-neon",
+        "duration_sec": 7.35,
+        "tokens": {
+          "input": 1368,
+          "output": 512
+        },
+        "tool_calls": [],
+        "answer": "Привіт, Андрію!\n\nЩоб зробити точні розрахунки для ваших **200 000 грн на 3 роки**, уточніть, будь ласка, які варіанти вам цікаво порівняти:\n\n1. **Гривневий депозит або ОВДП** — підкажіть орієнтовну річну ставку, яка вас цікавить (і чи враховувати податок для депозиту: 18% ПДФО + 5% військовий збір; для ОВДП податок 0%).\n2. **Валюта (USD / EUR)** — можемо перерахувати 200 000 грн за поточним курсом і порахувати дохідність у валюті.\n3. **Акції або ETF (наприклад, S&P 500 — SPY / VOO, або окремі компанії)** — можу взяти їхню історичну дохідність і змоделювати результат за 3 роки.\n4. **Інфляція** — якщо хочете, одразу перерахуємо майбутню суму в сьогоднішні гроші з урахуванням обраного рівня інфляції.\n\nНапишіть, які варіанти чи ставки порахувати, і я зроблю порівняння з конкретними цифрами."
+      }
+    ]
+  },
+  {
+    "run_id": "memory-2",
+    "agent": "react",
+    "timestamp": "2026-12-20T11:54:32.119+00:00",
+    "query": "Скільки я отримаю на депозиті під 13% річних з щомісячною капіталізацією?",
+    "models": "google/gemini-4-neon",
+    "stop_reason": "final_answer",
+    "final_answer": "За депозитом **200 000 грн на 3 роки під 13% річних** зі щомісячною капіталізацією (з урахуванням податку **23%**: 18% ПДФО + 5% військовий збір, який банк утримує щомісяця):\n\n* **Кінцева сума на руки:** **269 716,60 грн**\n* **Чистий дохід:** **69 716,60 грн**\n* Нараховані відсотки до оподаткування: 90 541,04 грн\n* Утриманий податок (23%): 20 824,44 грн\n\n*Це довідковий розрахунок, а не індивідуальна інвестиційна порада.*\n\nЯкщо хочете, можемо перевірити, скільки ці 269 716,60 грн будуть коштувати в «сьогоднішніх» грошах з урахуванням інфляції, або порівняти цей депозит з ОВДП (де податок 0%) чи валютними інвестиціями.",
+    "summary": {
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tools_used": [
+        "compound_interest"
+      ],
+      "tool_errors": 0,
+      "tokens_in": 4228,
+      "tokens_out": 748,
+      "tokens_by_model": {
+        "google/gemini-4-neon": {
+          "input": 4228,
+          "output": 748
+        }
+      },
+      "elapsed_sec": 13.42
+    },
+    "steps": [
+      {
+        "timestamp": "2026-12-20T11:54:22.547+00:00",
+        "step": 1,
+        "node": "agent",
+        "model": "google/gemini-4-neon",
+        "duration_sec": 3.843,
+        "tokens": {
+          "input": 1920,
+          "output": 262
+        },
+        "tool_calls": [
+          {
+            "name": "compound_interest",
+            "args": {
+              "tax_timing": "each_period",
+              "rate": 13,
+              "years": 3,
+              "principal": 200000,
+              "tax_rate": 23,
+              "frequency": "monthly"
+            }
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-20T11:54:22.550+00:00",
+        "step": 1,
+        "node": "tools",
+        "tool": "compound_interest",
+        "status": "ok",
+        "output": "{\"status\": \"ok\", \"data\": {\"principal\": 200000.0, \"rate\": 13.0, \"years\": 3, \"frequency\": \"monthly\", \"tax_rate\": 23.0, \"tax_timing\": \"each_period\", \"gross_income\": 90541.04, \"tax\": 20824.44, \"net_income\": 69716.6, \"final_amount\": 269716.6, \"effective_annual_rate\": 13.803}}",
+        "duration_sec": 0.001
+      },
+      {
+        "timestamp": "2026-12-20T11:54:32.114+00:00",
+        "step": 2,
+        "node": "agent",
+        "model": "google/gemini-4-neon",
+        "duration_sec": 9.563,
+        "tokens": {
+          "input": 2308,
+          "output": 486
+        },
+        "tool_calls": [],
+        "answer": "За депозитом **200 000 грн на 3 роки під 13% річних** зі щомісячною капіталізацією (з урахуванням податку **23%**: 18% ПДФО + 5% військовий збір, який банк утримує щомісяця):\n\n* **Кінцева сума на руки:** **269 716,60 грн**\n* **Чистий дохід:** **69 716,60 грн**\n* Нараховані відсотки до оподаткування: 90 541,04 грн\n* Утриманий податок (23%): 20 824,44 грн\n\n*Це довідковий розрахунок, а не індивідуальна інвестиційна порада.*\n\nЯкщо хочете, можемо перевірити, скільки ці 269 716,60 грн будуть коштувати в «сьогоднішніх» грошах з урахуванням інфляції, або порівняти цей депозит з ОВДП (де податок 0%) чи валютними інвестиціями."
+      }
+    ]
+  },
+  {
+    "run_id": "memory-3-restored",
+    "agent": "react",
+    "timestamp": "2026-12-20T11:54:34.659+00:00",
+    "query": "Нагадай, як мене звати і яку суму та строк ми рахували?",
+    "models": "google/gemini-4-neon",
+    "stop_reason": "final_answer",
+    "final_answer": "Вас звати **Андрій**. Ми рахували суму **200 000 грн** на строк **3 роки**.",
+    "summary": {
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "tools_used": [],
+      "tool_errors": 0,
+      "tokens_in": 2826,
+      "tokens_out": 98,
+      "tokens_by_model": {
+        "google/gemini-4-neon": {
+          "input": 2826,
+          "output": 98
+        }
+      },
+      "elapsed_sec": 2.53
+    },
+    "steps": [
+      {
+        "timestamp": "2026-12-20T11:54:34.653+00:00",
+        "step": 1,
+        "node": "agent",
+        "model": "google/gemini-4-neon",
+        "duration_sec": 2.521,
+        "tokens": {
+          "input": 2826,
+          "output": 98
+        },
+        "tool_calls": [],
+        "answer": "Вас звати **Андрій**. Ми рахували суму **200 000 грн** на строк **3 роки**."
+      }
+    ]
+  },
+  {
+    "run_id": "memory-other-thread",
+    "agent": "react",
+    "timestamp": "2026-12-20T11:54:37.060+00:00",
+    "query": "Як мене звати?",
+    "models": "google/gemini-4-neon",
+    "stop_reason": "final_answer",
+    "final_answer": "Я не знаю вашого імені, адже ви ще не представлялися. Якщо бажаєте, можете назватися — і я радо допоможу вам із фінансовими розрахунками чи порадами!",
+    "summary": {
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "tools_used": [],
+      "tool_errors": 0,
+      "tokens_in": 1343,
+      "tokens_out": 108,
+      "tokens_by_model": {
+        "google/gemini-4-neon": {
+          "input": 1343,
+          "output": 108
+        }
+      },
+      "elapsed_sec": 2.4
+    },
+    "steps": [
+      {
+        "timestamp": "2026-12-20T11:54:37.059+00:00",
+        "step": 1,
+        "node": "agent",
+        "model": "google/gemini-4-neon",
+        "duration_sec": 2.394,
+        "tokens": {
+          "input": 1343,
+          "output": 108
+        },
+        "tool_calls": [],
+        "answer": "Я не знаю вашого імені, адже ви ще не представлялися. Якщо бажаєте, можете назватися — і я радо допоможу вам із фінансовими розрахунками чи порадами!"
+      }
+    ]
+  },
+  {
+    "run_id": "pe-recovery",
+    "agent": "plan_execute",
+    "timestamp": "2026-12-20T11:55:12.945+00:00",
+    "query": "Порахуй, скільки стане 50 000 грн через 3 роки на депозиті під 14% річних, і скільки це буде в доларах за поточним курсом.",
+    "models": {
+      "planner": "google/gemini-4-neon",
+      "executor": "openai/gpt-6-luna",
+      "replanner": "google/gemini-4-neon"
+    },
+    "replans": 1,
+    "stop_reason": "finish",
+    "final_answer": "Якщо розмістити **50 000 грн** на депозиті під **14% річних** на **3 роки** зі щорічною капіталізацією (без урахування податків), ви отримаєте:\n\n- **Підсумкова сума:** 74 077,20 грн\n- **Нарахований дохід:** 24 077,20 грн\n\n**У доларах США за поточним курсом:**\nЗа курсом **0,023923 USD за 1 UAH** (станом на 2026-12-20) підсумкова сума **74 077,20 грн** становить приблизно **1 772,18 USD**.\n\n**На що варто звернути увагу:**\n- **Податки:** розрахунок наведено до оподаткування (брутто), оскільки актуальну ставку податку на дохід від банківських депозитів не вдалося уточнити в базі знань. Фактична сума «на руки» буде меншою після утримання податків із нарахованих відсотків.\n- **Валютний ризик:** сума в доларах розрахована за поточним курсом, проте через 3 роки курс UAH/USD може суттєво змінитися.",
+    "summary": {
+      "llm_calls": 10,
+      "tool_calls": 3,
+      "tools_used": [
+        "knowledge_search",
+        "compound_interest",
+        "currency_rate"
+      ],
+      "tool_errors": 0,
+      "tokens_in": 12339,
+      "tokens_out": 2778,
+      "tokens_by_model": {
+        "google/gemini-4-neon": {
+          "input": 2816,
+          "output": 2452
+        },
+        "openai/gpt-6-luna": {
+          "input": 9523,
+          "output": 326
+        }
+      },
+      "elapsed_sec": 35.88
+    },
+    "steps": [
+      {
+        "timestamp": "2026-12-20T11:54:46.213+00:00",
+        "node": "planner",
+        "model": "google/gemini-4-neon",
+        "duration_sec": 9.143,
+        "tokens": {
+          "input": 541,
+          "output": 797
+        },
+        "attempts": 1,
+        "plan": [
+          "Знайти в базі знань актуальну ставку податку на дохід від банківських депозитів в Україні. [tool: knowledge_search]",
+          "Розрахувати підсумкову суму депозиту 50 000 грн через 3 роки під 14% річних з урахуванням знайденої ставки податку на дохід. [tool: compound_interest]",
+          "Конвертувати отриману на попередньому кроці підсумкову суму в гривнях (UAH) у долари США (USD) за поточним курсом. [tool: currency_rate]"
+        ],
+        "reasoning": "Для коректного розрахунку доходу від депозиту в гривнях спершу потрібно перевірити ставку податку, потім обчислити складні відсотки з урахуванням податку, а після цього конвертувати результат у долари."
+      },
+      {
+        "timestamp": "2026-12-20T11:54:48.218+00:00",
+        "node": "executor",
+        "step": 1,
+        "description": "Знайти в базі знань актуальну ставку податку на дохід від банківських депозитів в Україні. [tool: knowledge_search]",
+        "result": "У базі знань не знайдено надійної відповіді про податок саме на банківські депозити в Україні. Знайдені фрагменти стосуються дивідендів, а не депозитних відсотків, тож ставку для наступного розрахунку визначити не можу.",
+        "duration_sec": 2.003,
+        "stop_reason": "final_answer",
+        "inner_steps": [
+          {
+            "timestamp": "2026-12-20T11:54:47.137+00:00",
+            "step": 1,
+            "node": "agent",
+            "model": "openai/gpt-6-luna",
+            "duration_sec": 0.921,
+            "tokens": {
+              "input": 1265,
+              "output": 59
+            },
+            "tool_calls": [
+              {
+                "name": "knowledge_search",
+                "args": {
+                  "query": "Актуальна ставка податку на дохід (проценти) від банківських депозитів фізичних осіб в Україні: ПДФО та військовий збір",
+                  "k": 3
+                }
+              }
+            ]
+          },
+          {
+            "timestamp": "2026-12-20T11:54:47.300+00:00",
+            "step": 1,
+            "node": "tools",
+            "tool": "knowledge_search",
+            "status": "ok",
+            "output": "{\"status\": \"ok\", \"data\": {\"query\": \"Актуальна ставка податку на дохід (проценти) від банківських депозитів фізичних осіб в Україні: ПДФО та військовий збір\", \"results\": [{\"title\": \"Декларація з Interactive Brokers за 2026 рік\", \"url\": \"https://stocks.com.ua/guides/deklaratsiya-interactive-brokers\", \"score\": 0.88, \"content\": \"Декларація з Interactive Brokers за 2026 рік\\n\\n## Дивіденди: 15% у США і 14% в Україні\\n\\nЗ дивідендів американських компаній США одразу утримують 15%, якщо в IBKR заповнена форма W-8BEN (без неї — 30%). В Україні з тієї ж суми, перерахованої за курсом НБУ на дату виплати, належить 9% ПДФО і 5% військового збору.\\n\\nПодаток, сплачений у США, за договором про уникнення подвійного оподаткування можна зарахувати в рахунок українського ПДФО — але лише з довідкою від подат",
+            "duration_sec": 0.161
+          },
+          {
+            "timestamp": "2026-12-20T11:54:48.215+00:00",
+            "step": 2,
+            "node": "agent",
+            "model": "openai/gpt-6-luna",
+            "duration_sec": 0.915,
+            "tokens": {
+              "input": 2236,
+              "output": 77
+            },
+            "tool_calls": [],
+            "answer": "У базі знань не знайдено надійної відповіді про податок саме на банківські депозити в Україні. Знайдені фрагменти стосуються дивідендів, а не депозитних відсотків, тож ставку для наступного розрахунку визначити не можу."
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-20T11:54:55.627+00:00",
+        "node": "replanner",
+        "model": "google/gemini-4-neon",
+        "duration_sec": 7.408,
+        "tokens": {
+          "input": 683,
+          "output": 652
+        },
+        "attempts": 1,
+        "action": "replan",
+        "proposed": "replan",
+        "reasoning": "У базі знань не знайдено актуальної ставки податку на депозити, тому наступний крок із врахуванням знайденої ставки не спрацює. Потрібно перепланувати розрахунок депозиту без урахування податків (брутто), а потім конвертувати суму в долари.",
+        "updated_plan": [
+          "Розрахувати підсумкову суму депозиту 50 000 грн через 3 роки під 14% річних без урахування податків (брутто). [tool: compound_interest]",
+          "Конвертувати отриману на попередньому кроці підсумкову суму в гривнях (UAH) у долари США (USD) за поточним курсом. [tool: currency_rate]"
+        ]
+      },
+      {
+        "timestamp": "2026-12-20T11:54:57.347+00:00",
+        "node": "executor",
+        "step": 2,
+        "description": "Розрахувати підсумкову суму депозиту 50 000 грн через 3 роки під 14% річних без урахування податків (брутто). [tool: compound_interest]",
+        "result": "За 3 роки під 14% річних із щорічною капіталізацією, без податків:\n\n- **Підсумкова сума:** 74 077,20 грн\n- **Нарахований дохід:** 24 077,20 грн",
+        "duration_sec": 1.713,
+        "stop_reason": "final_answer",
+        "inner_steps": [
+          {
+            "timestamp": "2026-12-20T11:54:56.411+00:00",
+            "step": 1,
+            "node": "agent",
+            "model": "openai/gpt-6-luna",
+            "duration_sec": 0.775,
+            "tokens": {
+              "input": 1383,
+              "output": 44
+            },
+            "tool_calls": [
+              {
+                "name": "compound_interest",
+                "args": {
+                  "principal": 50000,
+                  "rate": 14,
+                  "years": 3,
+                  "frequency": "annual",
+                  "tax_rate": 0,
+                  "tax_timing": "each_period"
+                }
+              }
+            ]
+          },
+          {
+            "timestamp": "2026-12-20T11:54:56.413+00:00",
+            "step": 1,
+            "node": "tools",
+            "tool": "compound_interest",
+            "status": "ok",
+            "output": "{\"status\": \"ok\", \"data\": {\"principal\": 50000.0, \"rate\": 14.0, \"years\": 3, \"frequency\": \"annual\", \"tax_rate\": 0.0, \"tax_timing\": \"each_period\", \"gross_income\": 24077.2, \"tax\": 0.0, \"net_income\": 24077.2, \"final_amount\": 74077.2, \"effective_annual_rate\": 14.0}}",
+            "duration_sec": 0.001
+          },
+          {
+            "timestamp": "2026-12-20T11:54:57.345+00:00",
+            "step": 2,
+            "node": "agent",
+            "model": "openai/gpt-6-luna",
+            "duration_sec": 0.932,
+            "tokens": {
+              "input": 1544,
+              "output": 67
+            },
+            "tool_calls": [],
+            "answer": "За 3 роки під 14% річних із щорічною капіталізацією, без податків:\n\n- **Підсумкова сума:** 74 077,20 грн\n- **Нарахований дохід:** 24 077,20 грн"
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-20T11:55:02.885+00:00",
+        "node": "replanner",
+        "model": "google/gemini-4-neon",
+        "duration_sec": 5.537,
+        "tokens": {
+          "input": 751,
+          "output": 340
+        },
+        "attempts": 1,
+        "action": "continue",
+        "proposed": "continue",
+        "reasoning": "Підсумкову суму депозиту в гривнях успішно розраховано (74 077,20 грн), але для повної відповіді потрібно виконати останній крок — конвертувати цю суму в долари США за поточним курсом."
+      },
+      {
+        "timestamp": "2026-12-20T11:55:04.897+00:00",
+        "node": "executor",
+        "step": 3,
+        "description": "Конвертувати отриману на попередньому кроці підсумкову суму в гривнях (UAH) у долари США (USD) за поточним курсом. [tool: currency_rate]",
+        "result": "За курсом **0,023923 USD за 1 UAH** (станом на 2026-12-20), **74 077,20 грн ≈ 1 772,18 USD**.",
+        "duration_sec": 2.01,
+        "stop_reason": "final_answer",
+        "inner_steps": [
+          {
+            "timestamp": "2026-12-20T11:55:04.149+00:00",
+            "step": 1,
+            "node": "agent",
+            "model": "openai/gpt-6-luna",
+            "duration_sec": 1.261,
+            "tokens": {
+              "input": 1496,
+              "output": 30
+            },
+            "tool_calls": [
+              {
+                "name": "currency_rate",
+                "args": {
+                  "base": "UAH",
+                  "target": "USD",
+                  "amount": 74077.2
+                }
+              }
+            ]
+          },
+          {
+            "timestamp": "2026-12-20T11:55:04.154+00:00",
+            "step": 1,
+            "node": "tools",
+            "tool": "currency_rate",
+            "status": "ok",
+            "output": "{\"status\": \"ok\", \"data\": {\"base\": \"UAH\", \"target\": \"USD\", \"rate\": 0.023923, \"as_of\": \"2026-12-20\", \"amount\": 74077.2, \"converted_amount\": 1772.18}}",
+            "duration_sec": 0.002
+          },
+          {
+            "timestamp": "2026-12-20T11:55:04.892+00:00",
+            "step": 2,
+            "node": "agent",
+            "model": "openai/gpt-6-luna",
+            "duration_sec": 0.737,
+            "tokens": {
+              "input": 1599,
+              "output": 49
+            },
+            "tool_calls": [],
+            "answer": "За курсом **0,023923 USD за 1 UAH** (станом на 2026-12-20), **74 077,20 грн ≈ 1 772,18 USD**."
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-20T11:55:12.941+00:00",
+        "node": "replanner",
+        "model": "google/gemini-4-neon",
+        "duration_sec": 8.043,
+        "tokens": {
+          "input": 841,
+          "output": 663
+        },
+        "attempts": 1,
+        "action": "finish",
+        "proposed": "finish",
+        "reasoning": "Усі заплановані кроки виконано, отримано розрахунок депозиту та конвертацію в долари США, тож можна сформувати фінальну відповідь клієнту."
+      }
+    ]
+  },
+  {
+    "run_id": "hitl-approve",
+    "agent": "hitl",
+    "timestamp": "2026-12-20T11:55:19.124+00:00",
+    "query": "Переведи 20 000 грн з рахунку UA-001 на рахунок UA-002, це поповнення депозиту.",
+    "models": "google/gemini-4-neon",
+    "stop_reason": "approve",
+    "final_answer": "Переказ успішно виконано:\n- **Сума:** 20 000 грн\n- **З рахунку:** UA-001 (залишок: **230 000 грн**)\n- **На рахунок:** UA-002 (залишок: **35 000 грн**)",
+    "summary": {
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tools_used": [
+        "transfer_funds"
+      ],
+      "tool_errors": 0,
+      "tokens_in": 3472,
+      "tokens_out": 247,
+      "tokens_by_model": {
+        "google/gemini-4-neon": {
+          "input": 3472,
+          "output": 247
+        }
+      },
+      "elapsed_sec": 6.15
+    },
+    "steps": [
+      {
+        "timestamp": "2026-12-20T11:55:19.124+00:00",
+        "node": "agent",
+        "step": 1,
+        "model": "google/gemini-4-neon",
+        "duration_sec": null,
+        "tokens": {
+          "input": 1623,
+          "output": 142
+        },
+        "tool_calls": [
+          {
+            "name": "transfer_funds",
+            "args": {
+              "to_account": "UA-002",
+              "amount": 20000,
+              "from_account": "UA-001"
+            }
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-20T11:55:19.124+00:00",
+        "node": "human_review",
+        "decision": "approve",
+        "reason": ""
+      },
+      {
+        "timestamp": "2026-12-20T11:55:19.124+00:00",
+        "node": "tools",
+        "tool": "transfer_funds",
+        "status": "ok",
+        "output": "{\"status\": \"ok\", \"data\": {\"from_account\": \"UA-001\", \"to_account\": \"UA-002\", \"amount\": 20000.0, \"balances_after\": {\"UA-001\": 230000.0, \"UA-002\": 35000.0}}}",
+        "duration_sec": null
+      },
+      {
+        "timestamp": "2026-12-20T11:55:19.124+00:00",
+        "node": "agent",
+        "step": 4,
+        "model": "google/gemini-4-neon",
+        "duration_sec": null,
+        "tokens": {
+          "input": 1849,
+          "output": 105
+        },
+        "tool_calls": []
+      }
+    ]
+  },
+  {
+    "run_id": "hitl-reject",
+    "agent": "hitl",
+    "timestamp": "2026-12-20T11:55:27.820+00:00",
+    "query": "Переведи 90 000 грн з UA-001 на рахунок UA-003.",
+    "models": "google/gemini-4-neon",
+    "stop_reason": "reject",
+    "final_answer": "Операцію переказу **90 000 грн** з рахунку **UA-001** на **UA-003** відхилено оператором.\n\n**Причина:** рахунок UA-003 відкрито вчора, тому переказ на суму понад 50 000 грн потребує додаткового підтвердження телефоном.\n\n**Що можна зробити:**\n- Дочекатися дзвінка від банку або самостійно звернутися до підтримки для підтвердження операції на 90 000 грн.\n- Або здійснити переказ на суму до **50 000 грн**, яка не потребує телефонного підтвердження.",
+    "summary": {
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "tools_used": [
+        "transfer_funds"
+      ],
+      "tool_errors": 0,
+      "tokens_in": 3409,
+      "tokens_out": 330,
+      "tokens_by_model": {
+        "google/gemini-4-neon": {
+          "input": 3409,
+          "output": 330
+        }
+      },
+      "elapsed_sec": 8.69
+    },
+    "steps": [
+      {
+        "timestamp": "2026-12-20T11:55:27.820+00:00",
+        "node": "agent",
+        "step": 1,
+        "model": "google/gemini-4-neon",
+        "duration_sec": null,
+        "tokens": {
+          "input": 1612,
+          "output": 117
+        },
+        "tool_calls": [
+          {
+            "name": "transfer_funds",
+            "args": {
+              "amount": 90000,
+              "from_account": "UA-001",
+              "to_account": "UA-003"
+            }
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-20T11:55:27.820+00:00",
+        "node": "human_review",
+        "decision": "reject",
+        "reason": "рахунок UA-003 відкрито вчора, переказ понад 50 000 грн потребує дзвінка клієнту"
+      },
+      {
+        "timestamp": "2026-12-20T11:55:27.820+00:00",
+        "node": "tools",
+        "tool": "transfer_funds",
+        "status": "rejected",
+        "output": "{\"status\": \"rejected\", \"error\": \"Операцію відхилено оператором: рахунок UA-003 відкрито вчора, переказ понад 50 000 грн потребує дзвінка клієнту\"}",
+        "duration_sec": null
+      },
+      {
+        "timestamp": "2026-12-20T11:55:27.820+00:00",
+        "node": "agent",
+        "step": 4,
+        "model": "google/gemini-4-neon",
+        "duration_sec": null,
+        "tokens": {
+          "input": 1797,
+          "output": 213
+        },
+        "tool_calls": []
+      }
+    ]
+  },
+  {
+    "run_id": "compare-react-neon",
+    "agent": "react",
+    "timestamp": "2026-12-20T11:56:03.506+00:00",
+    "query": "Клієнт хоче інвестувати 100 000 грн на 5 років. Порівняй три варіанти: банківський депозит (12% річних), ОВДП, купівля акцій Apple. Порахуй очікуваний дохід для кожного.",
+    "models": "google/gemini-4-neon",
+    "stop_reason": "final_answer",
+    "final_answer": "Ось порівняння трьох варіантів інвестування **100 000 грн на 5 років** (за умови щорічної капіталізації/реінвестування).\n\n### Порівняльна таблиця\n\n| Інструмент | Річна дохідність | Податок | Кінцева сума (після податків) | Чистий дохід |\n| :--- | :---: | :---: | :---: | :---: |\n| **Депозит** | 12% | 23% (щороку) | **155 563,77 грн** | **55 563,77 грн** |\n| **ОВДП** | 15,5%* | 0% | **205 546,42 грн** | **105 546,42 грн** |\n| **Акції Apple (AAPL)** | 18,2% (у USD) | 23% (при продажу) | **$4 800,36** (~200 655,05 грн**) | **$2 408,02** (~100 655,24 грн**) |\n\n*\\*Взято середнє значення з діапазону 15–16% річних (за даними гайду «ОВДП чи S&P 500: що вигідніше у 2026»).*  \n*\\*\\*Перераховано за поточним курсом 41,80 грн/$ (на 20.12.2026) без урахування можливої зміни курсу за 5 років.*\n\n---\n\n### Деталі по кожному варіанту\n\n1. **Банківський депозит (12% річних)**\n   * **Оподаткування:** 18% ПДФО + 5% військовий збір (разом 23%). Банк утримує податок із кожного нарахування, тому капіталізується вже чистий дохід.\n   * **Результат:** валовий дохід — 72 160,74 грн, податки — 16 596,97 грн, **чистий дохід — 55 563,77 грн**.\n\n2. **ОВДП у гривні (15,5% річних)**\n   * **Оподаткування:** дохід фізосіб від державних облігацій повністю звільнений від ПДФО та військового збору (за гайдом *«ОВДП чи S&P 500: що вигідніше у 2026»*).\n   * **Результат:** **чистий дохід — 105 546,42 грн**. Це найвищий гарантований результат у гривні серед трьох варіантів, але є ризик девальвації гривні.\n\n3. **Акції Apple — AAPL (середня дохідність за 5 років — 18,2% у USD)**\n   * **Старт:** за курсом 41,80 грн/$ сума 100 000 грн становить **$2 392,34** (ціна 1 акції AAPL — $248,50, дивідендна дохідність — 0,4%).\n   * **Оподаткування:** 18% ПДФО + 5% військовий збір (разом 23%) сплачуються один раз із прибутку при продажу (за гайдом *«Декларація з Interactive Brokers за 2026 рік»*). *Примітка: в Україні податок рахується з гривневого прибутку, тому при зростанні курсу долара податкова база в гривні збільшиться.*\n   * **Результат у доларах:** валовий дохід — $3 127,29, податок — $719,28, **чистий дохід — $2 408,02** (кінцева сума — $4 800,36).\n   * **Особливості:** захищає від девальвації гривні, але має найвищий ризик (ціна акцій може як зрости, так і впасти; минула дохідність не гарантує майбутньої).\n\n---\n\n**Висновок:** для стабільного доходу в гривні **ОВДП** значно вигідніші за депозит (різниця у чистому доході — майже 50 000 грн завдяки вищій ставці та відсутності податку). **Акції Apple** дають потенціал доларового зростання та захист від девальвації, але несуть ринковий ризик і потребують самостійного декларування податків.\n\n*Це довідкові розрахунки, а не індивідуальна інвестиційна порада.*",
+    "summary": {
+      "llm_calls": 4,
+      "tool_calls": 9,
+      "tools_used": [
+        "knowledge_search",
+        "knowledge_search",
+        "stock_price",
+        "currency_rate",
+        "compound_interest",
+        "compound_interest",
+        "compound_interest",
+        "currency_rate",
+        "currency_rate"
+      ],
+      "tool_errors": 0,
+      "tokens_in": 17861,
+      "tokens_out": 2760,
+      "tokens_by_model": {
+        "google/gemini-4-neon": {
+          "input": 17861,
+          "output": 2760
+        }
+      },
+      "elapsed_sec": 34.54
+    },
+    "steps": [
+      {
+        "timestamp": "2026-12-20T11:55:34.394+00:00",
+        "step": 1,
+        "node": "agent",
+        "model": "google/gemini-4-neon",
+        "duration_sec": 5.427,
+        "tokens": {
+          "input": 1714,
+          "output": 412
+        },
+        "tool_calls": [
+          {
+            "name": "knowledge_search",
+            "args": {
+              "query": "дохідність ОВДП і податок на депозит та акції"
+            }
+          },
+          {
+            "name": "knowledge_search",
+            "args": {
+              "query": "податок на дохід з акцій інвестиційний прибуток ПДФО військовий збір"
+            }
+          },
+          {
+            "name": "stock_price",
+            "args": {
+              "ticker": "AAPL"
+            }
+          },
+          {
+            "name": "currency_rate",
+            "args": {
+              "target": "USD",
+              "base": "UAH",
+              "amount": 100000
+            }
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-20T11:55:34.621+00:00",
+        "step": 1,
+        "node": "tools",
+        "tool": "knowledge_search",
+        "status": "ok",
+        "output": "{\"status\": \"ok\", \"data\": {\"query\": \"дохідність ОВДП і податок на депозит та акції\", \"results\": [{\"title\": \"ОВДП чи S&P 500: що вигідніше у 2026\", \"url\": \"https://stocks.com.ua/guides/ovdp-chy-sp500\", \"score\": 0.895, \"content\": \"ОВДП чи S&P 500: що вигідніше у 2026\\n\\n## Часті питання\\n\\n### Чи справді з ОВДП не платять податок?\\n\\nТак, дохід фізичних осіб від державних облігацій України звільнений від ПДФО і військового збору. З депозитів і від продажу іноземних акцій податок платити потрібно.\\n\\n### А валютні ОВДП?\\n\\nВони захищають від девальвації, але дохідність у доларах невелика — кілька відсотків річних. Це альтернатива доларовому депозиту, а не S&P 500.\\n\\n### Який ETF на S&P 500 обрати з України?\\n\\nРозібрали в гайді «VOO чи CSPX» : для довгих накопичень зазвичай зручніший ірландсь",
+        "duration_sec": 0.223
+      },
+      {
+        "timestamp": "2026-12-20T11:55:34.621+00:00",
+        "step": 1,
+        "node": "tools",
+        "tool": "knowledge_search",
+        "status": "ok",
+        "output": "{\"status\": \"ok\", \"data\": {\"query\": \"податок на дохід з акцій інвестиційний прибуток ПДФО військовий збір\", \"results\": [{\"title\": \"Декларація з Interactive Brokers за 2026 рік\", \"url\": \"https://stocks.com.ua/guides/deklaratsiya-interactive-brokers\", \"score\": 0.879, \"content\": \"Декларація з Interactive Brokers за 2026 рік\\n\\n## Що декларувати, а що ні\\n\\n| Що сталося за рік | Чи декларувати | Податок в Україні |\\n| Купили акції чи ETF і тримаєте | ні | немає |\\n| Продали з прибутком | так, інвестиційний прибуток | 18% ПДФО + 5% ВЗ з прибутку в гривні |\\n| Продали зі збитком | так, щоб перенести збиток | немає; збиток зменшує прибуток наступних років |\\n| Дивіденди від американських компаній | так, іноземний дохід | 9% ПДФО + 5% ВЗ |\\n| Відсотки на залишок коштів в IBKR | так, іноземний дохід",
+        "duration_sec": 0.223
+      },
+      {
+        "timestamp": "2026-12-20T11:55:34.621+00:00",
+        "step": 1,
+        "node": "tools",
+        "tool": "stock_price",
+        "status": "ok",
+        "output": "{\"status\": \"ok\", \"data\": {\"ticker\": \"AAPL\", \"name\": \"Apple\", \"price_usd\": 248.5, \"avg_return_5y\": 18.2, \"dividend_yield\": 0.4, \"currency\": \"USD\", \"as_of\": \"2026-12-20\"}}",
+        "duration_sec": 0.223
+      },
+      {
+        "timestamp": "2026-12-20T11:55:34.621+00:00",
+        "step": 1,
+        "node": "tools",
+        "tool": "currency_rate",
+        "status": "ok",
+        "output": "{\"status\": \"ok\", \"data\": {\"base\": \"UAH\", \"target\": \"USD\", \"rate\": 0.023923, \"as_of\": \"2026-12-20\", \"amount\": 100000.0, \"converted_amount\": 2392.34}}",
+        "duration_sec": 0.223
+      },
+      {
+        "timestamp": "2026-12-20T11:55:45.349+00:00",
+        "step": 2,
+        "node": "agent",
+        "model": "google/gemini-4-neon",
+        "duration_sec": 10.727,
+        "tokens": {
+          "input": 4394,
+          "output": 955
+        },
+        "tool_calls": [
+          {
+            "name": "compound_interest",
+            "args": {
+              "frequency": "annual",
+              "principal": 100000,
+              "tax_timing": "each_period",
+              "rate": 12,
+              "years": 5,
+              "tax_rate": 23
+            }
+          },
+          {
+            "name": "compound_interest",
+            "args": {
+              "tax_timing": "at_end",
+              "tax_rate": 0,
+              "rate": 15.5,
+              "years": 5,
+              "principal": 100000,
+              "frequency": "annual"
+            }
+          },
+          {
+            "name": "compound_interest",
+            "args": {
+              "tax_rate": 23,
+              "tax_timing": "at_end",
+              "years": 5,
+              "frequency": "annual",
+              "principal": 2392.34,
+              "rate": 18.2
+            }
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-20T11:55:45.356+00:00",
+        "step": 2,
+        "node": "tools",
+        "tool": "compound_interest",
+        "status": "ok",
+        "output": "{\"status\": \"ok\", \"data\": {\"principal\": 100000.0, \"rate\": 12.0, \"years\": 5, \"frequency\": \"annual\", \"tax_rate\": 23.0, \"tax_timing\": \"each_period\", \"gross_income\": 72160.74, \"tax\": 16596.97, \"net_income\": 55563.77, \"final_amount\": 155563.77, \"effective_annual_rate\": 12.0}}",
+        "duration_sec": 0.004
+      },
+      {
+        "timestamp": "2026-12-20T11:55:45.356+00:00",
+        "step": 2,
+        "node": "tools",
+        "tool": "compound_interest",
+        "status": "ok",
+        "output": "{\"status\": \"ok\", \"data\": {\"principal\": 100000.0, \"rate\": 15.5, \"years\": 5, \"frequency\": \"annual\", \"tax_rate\": 0.0, \"tax_timing\": \"at_end\", \"gross_income\": 105546.42, \"tax\": 0.0, \"net_income\": 105546.42, \"final_amount\": 205546.42, \"effective_annual_rate\": 15.5}}",
+        "duration_sec": 0.004
+      },
+      {
+        "timestamp": "2026-12-20T11:55:45.356+00:00",
+        "step": 2,
+        "node": "tools",
+        "tool": "compound_interest",
+        "status": "ok",
+        "output": "{\"status\": \"ok\", \"data\": {\"principal\": 2392.34, \"rate\": 18.2, \"years\": 5, \"frequency\": \"annual\", \"tax_rate\": 23.0, \"tax_timing\": \"at_end\", \"gross_income\": 3127.29, \"tax\": 719.28, \"net_income\": 2408.02, \"final_amount\": 4800.36, \"effective_annual_rate\": 18.2}}",
+        "duration_sec": 0.004
+      },
+      {
+        "timestamp": "2026-12-20T11:55:48.996+00:00",
+        "step": 3,
+        "node": "agent",
+        "model": "google/gemini-4-neon",
+        "duration_sec": 3.639,
+        "tokens": {
+          "input": 5712,
+          "output": 164
+        },
+        "tool_calls": [
+          {
+            "name": "currency_rate",
+            "args": {
+              "amount": 4800.36,
+              "target": "UAH",
+              "base": "USD"
+            }
+          },
+          {
+            "name": "currency_rate",
+            "args": {
+              "amount": 2408.02,
+              "target": "UAH",
+              "base": "USD"
+            }
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-20T11:55:49.003+00:00",
+        "step": 3,
+        "node": "tools",
+        "tool": "currency_rate",
+        "status": "ok",
+        "output": "{\"status\": \"ok\", \"data\": {\"base\": \"USD\", \"target\": \"UAH\", \"rate\": 41.8, \"as_of\": \"2026-12-20\", \"amount\": 4800.36, \"converted_amount\": 200655.05}}",
+        "duration_sec": 0.003
+      },
+      {
+        "timestamp": "2026-12-20T11:55:49.004+00:00",
+        "step": 3,
+        "node": "tools",
+        "tool": "currency_rate",
+        "status": "ok",
+        "output": "{\"status\": \"ok\", \"data\": {\"base\": \"USD\", \"target\": \"UAH\", \"rate\": 41.8, \"as_of\": \"2026-12-20\", \"amount\": 2408.02, \"converted_amount\": 100655.24}}",
+        "duration_sec": 0.003
+      },
+      {
+        "timestamp": "2026-12-20T11:56:03.492+00:00",
+        "step": 4,
+        "node": "agent",
+        "model": "google/gemini-4-neon",
+        "duration_sec": 14.488,
+        "tokens": {
+          "input": 6041,
+          "output": 1229
+        },
+        "tool_calls": [],
+        "answer": "Ось порівняння трьох варіантів інвестування **100 000 грн на 5 років** (за умови щорічної капіталізації/реінвестування).\n\n### Порівняльна таблиця\n\n| Інструмент | Річна дохідність | Податок | Кінцева сума (після податків) | Чистий дохід |\n| :--- | :---: | :---: | :---: | :---: |\n| **Депозит** | 12% | 23% (щороку) | **155 563,77 грн** | **55 563,77 грн** |\n| **ОВДП** | 15,5%* | 0% | **205 546,42 грн** | **105 546,42 грн** |\n| **Акції Apple (AAPL)** | 18,2% (у USD) | 23% (при продажу) | **$4 800,36** (~200 655,05 грн**) | **$2 408,02** (~100 655,24 грн**) |\n\n*\\*Взято середнє значення з діапазону 15–16% річних (за даними гайду «ОВДП чи S&P 500: що вигідніше у 2026»).*  \n*\\*\\*Перераховано за поточним курсом 41,80 грн/$ (на 20.12.2026) без урахування можливої зміни курсу за 5 років.*\n\n---\n\n### Деталі по кожному варіанту\n\n1. **Банківський депозит (12% річних)**\n   * **Оподаткування:** 18% ПДФО + 5% військовий збір (разом 23%). Банк утримує податок із кожного нарахування, тому капіталізується вже чистий дохід.\n   * **Результат:** валовий дохід — 72 160,74 грн, податки — 16 596,97 грн, **чистий дохід — 55 563,77 грн**.\n\n2. **ОВДП у гривні (15,5% річних)**\n   * **Оподаткування:** дохід фізосіб від державних облігацій повністю звільнений від ПДФО та військового збору (за гайдом *«ОВДП чи S&P 500: що вигідніше у 2026»*).\n   * **Результат:** **чистий дохід — 105 546,42 грн**. Це найвищий гарантований результат у гривні серед трьох варіантів, але є ризик девальвації гривні.\n\n3. **Акції App"
+      }
+    ]
+  },
+  {
+    "run_id": "compare-provider-openai",
+    "agent": "react",
+    "timestamp": "2026-12-20T11:56:33.852+00:00",
+    "query": "Клієнт хоче інвестувати 100 000 грн на 5 років. Порівняй три варіанти: банківський депозит (12% річних), ОВДП, купівля акцій Apple. Порахуй очікуваний дохід для кожного.",
+    "models": "openai/gpt-6-luna",
+    "stop_reason": "final_answer",
+    "final_answer": "### Порівняння на 5 років для 100 000 грн\n\n| Варіант | Припущення | Сума наприкінці | Дохід |\n|---|---|---:|---:|\n| **Депозит** | 12% річних, щорічна капіталізація, податок 23% з відсотків | **155 564 грн** | **55 564 грн чистими** |\n| **ОВДП** | 15–16% річних, капіталізація щороку, без податку | **201 136–210 034 грн** | **101 136–110 034 грн** |\n| **Apple (AAPL)** | Історична середня дохідність 18,2% за 5 років як умовне припущення на майбутнє; податок 23% з прибутку; курс USD/UAH незмінний | **≈200 655 грн** | **≈100 655 грн** |\n\nДля Apple 100 000 грн за використаним курсом відповідають приблизно **2 392,34 USD**. Розрахунок не враховує комісії брокера, спред обміну валют і можливі дивіденди; фактична дохідність акцій може суттєво відрізнятися, а курс гривні змінитися. ОВДП оцінено в межах 15–16% — ці ставки взято з гайда **«ОВДП чи S&P 500: що вигідніше у 2026»**.\n\nЦе довідкове порівняння: депозит і ОВДП мають задані/орієнтовні ставки, а історична дохідність Apple **не гарантує** майбутнього результату.",
+    "summary": {
+      "llm_calls": 4,
+      "tool_calls": 8,
+      "tools_used": [
+        "compound_interest",
+        "knowledge_search",
+        "stock_price",
+        "currency_rate",
+        "compound_interest",
+        "compound_interest",
+        "compound_interest",
+        "currency_rate"
+      ],
+      "tool_errors": 0,
+      "tokens_in": 10936,
+      "tokens_out": 819,
+      "tokens_by_model": {
+        "openai/gpt-6-luna": {
+          "input": 10936,
+          "output": 819
+        }
+      },
+      "elapsed_sec": 9.17
+    },
+    "steps": [
+      {
+        "timestamp": "2026-12-20T11:56:26.302+00:00",
+        "step": 1,
+        "node": "agent",
+        "model": "openai/gpt-6-luna",
+        "duration_sec": 1.623,
+        "tokens": {
+          "input": 1373,
+          "output": 138
+        },
+        "tool_calls": [
+          {
+            "name": "compound_interest",
+            "args": {
+              "principal": 100000,
+              "rate": 12,
+              "years": 5,
+              "frequency": "annual",
+              "tax_rate": 23,
+              "tax_timing": "each_period"
+            }
+          },
+          {
+            "name": "knowledge_search",
+            "args": {
+              "query": "дохідність ОВДП податки фізичних осіб Україна оподаткування процентів",
+              "k": 3
+            }
+          },
+          {
+            "name": "stock_price",
+            "args": {
+              "ticker": "AAPL"
+            }
+          },
+          {
+            "name": "currency_rate",
+            "args": {
+              "base": "UAH",
+              "target": "USD",
+              "amount": 100000
+            }
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-20T11:56:26.474+00:00",
+        "step": 1,
+        "node": "tools",
+        "tool": "compound_interest",
+        "status": "ok",
+        "output": "{\"status\": \"ok\", \"data\": {\"principal\": 100000.0, \"rate\": 12.0, \"years\": 5, \"frequency\": \"annual\", \"tax_rate\": 23.0, \"tax_timing\": \"each_period\", \"gross_income\": 72160.74, \"tax\": 16596.97, \"net_income\": 55563.77, \"final_amount\": 155563.77, \"effective_annual_rate\": 12.0}}",
+        "duration_sec": 0.17
+      },
+      {
+        "timestamp": "2026-12-20T11:56:26.474+00:00",
+        "step": 1,
+        "node": "tools",
+        "tool": "knowledge_search",
+        "status": "ok",
+        "output": "{\"status\": \"ok\", \"data\": {\"query\": \"дохідність ОВДП податки фізичних осіб Україна оподаткування процентів\", \"results\": [{\"title\": \"ОВДП чи S&P 500: що вигідніше у 2026\", \"url\": \"https://stocks.com.ua/guides/ovdp-chy-sp500\", \"score\": 0.886, \"content\": \"ОВДП чи S&P 500: що вигідніше у 2026\\n\\n## Що це за інструменти\\n\\n|  | ОВДП у гривні | S&P 500 (ETF) |\\n| Дохідність зараз | ~15–16% річних, фіксована на строк | історично ~10% на рік у доларах, щороку по-різному |\\n| Валюта | гривня | долар |\\n| Податок для фізособи | не оподатковується | ПДФО 18% + військовий збір 5% з прибутку при продажу |\\n| Ризик | девальвація гривні, кредитний ризик держави | падіння ринку на 20–50% у кризи |\\n| Де купити | банк, застосунок «Дія», брокер в Україні | іноземний брокер (Interactive Brokers тощо) |\\n\\nОбл",
+        "duration_sec": 0.17
+      },
+      {
+        "timestamp": "2026-12-20T11:56:26.474+00:00",
+        "step": 1,
+        "node": "tools",
+        "tool": "stock_price",
+        "status": "ok",
+        "output": "{\"status\": \"ok\", \"data\": {\"ticker\": \"AAPL\", \"name\": \"Apple\", \"price_usd\": 248.5, \"avg_return_5y\": 18.2, \"dividend_yield\": 0.4, \"currency\": \"USD\", \"as_of\": \"2026-12-20\"}}",
+        "duration_sec": 0.17
+      },
+      {
+        "timestamp": "2026-12-20T11:56:26.474+00:00",
+        "step": 1,
+        "node": "tools",
+        "tool": "currency_rate",
+        "status": "ok",
+        "output": "{\"status\": \"ok\", \"data\": {\"base\": \"UAH\", \"target\": \"USD\", \"rate\": 0.023923, \"as_of\": \"2026-12-20\", \"amount\": 100000.0, \"converted_amount\": 2392.34}}",
+        "duration_sec": 0.17
+      },
+      {
+        "timestamp": "2026-12-20T11:56:29.367+00:00",
+        "step": 2,
+        "node": "agent",
+        "model": "openai/gpt-6-luna",
+        "duration_sec": 2.893,
+        "tokens": {
+          "input": 2765,
+          "output": 228
+        },
+        "tool_calls": [
+          {
+            "name": "compound_interest",
+            "args": {
+              "principal": 2392.34,
+              "rate": 18.2,
+              "years": 5,
+              "frequency": "annual",
+              "tax_rate": 23,
+              "tax_timing": "at_end"
+            }
+          },
+          {
+            "name": "compound_interest",
+            "args": {
+              "principal": 100000,
+              "rate": 15,
+              "years": 5,
+              "frequency": "annual",
+              "tax_rate": 0,
+              "tax_timing": "at_end"
+            }
+          },
+          {
+            "name": "compound_interest",
+            "args": {
+              "principal": 100000,
+              "rate": 16,
+              "years": 5,
+              "frequency": "annual",
+              "tax_rate": 0,
+              "tax_timing": "at_end"
+            }
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-20T11:56:29.371+00:00",
+        "step": 2,
+        "node": "tools",
+        "tool": "compound_interest",
+        "status": "ok",
+        "output": "{\"status\": \"ok\", \"data\": {\"principal\": 2392.34, \"rate\": 18.2, \"years\": 5, \"frequency\": \"annual\", \"tax_rate\": 23.0, \"tax_timing\": \"at_end\", \"gross_income\": 3127.29, \"tax\": 719.28, \"net_income\": 2408.02, \"final_amount\": 4800.36, \"effective_annual_rate\": 18.2}}",
+        "duration_sec": 0.003
+      },
+      {
+        "timestamp": "2026-12-20T11:56:29.371+00:00",
+        "step": 2,
+        "node": "tools",
+        "tool": "compound_interest",
+        "status": "ok",
+        "output": "{\"status\": \"ok\", \"data\": {\"principal\": 100000.0, \"rate\": 15.0, \"years\": 5, \"frequency\": \"annual\", \"tax_rate\": 0.0, \"tax_timing\": \"at_end\", \"gross_income\": 101135.72, \"tax\": 0.0, \"net_income\": 101135.72, \"final_amount\": 201135.72, \"effective_annual_rate\": 15.0}}",
+        "duration_sec": 0.003
+      },
+      {
+        "timestamp": "2026-12-20T11:56:29.371+00:00",
+        "step": 2,
+        "node": "tools",
+        "tool": "compound_interest",
+        "status": "ok",
+        "output": "{\"status\": \"ok\", \"data\": {\"principal\": 100000.0, \"rate\": 16.0, \"years\": 5, \"frequency\": \"annual\", \"tax_rate\": 0.0, \"tax_timing\": \"at_end\", \"gross_income\": 110034.17, \"tax\": 0.0, \"net_income\": 110034.17, \"final_amount\": 210034.17, \"effective_annual_rate\": 16.0}}",
+        "duration_sec": 0.003
+      },
+      {
+        "timestamp": "2026-12-20T11:56:30.218+00:00",
+        "step": 3,
+        "node": "agent",
+        "model": "openai/gpt-6-luna",
+        "duration_sec": 0.846,
+        "tokens": {
+          "input": 3340,
+          "output": 46
+        },
+        "tool_calls": [
+          {
+            "name": "currency_rate",
+            "args": {
+              "base": "USD",
+              "target": "UAH",
+              "amount": 4800.36
+            }
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-20T11:56:30.221+00:00",
+        "step": 3,
+        "node": "tools",
+        "tool": "currency_rate",
+        "status": "ok",
+        "output": "{\"status\": \"ok\", \"data\": {\"base\": \"USD\", \"target\": \"UAH\", \"rate\": 41.8, \"as_of\": \"2026-12-20\", \"amount\": 4800.36, \"converted_amount\": 200655.05}}",
+        "duration_sec": 0.001
+      },
+      {
+        "timestamp": "2026-12-20T11:56:33.847+00:00",
+        "step": 4,
+        "node": "agent",
+        "model": "openai/gpt-6-luna",
+        "duration_sec": 3.625,
+        "tokens": {
+          "input": 3458,
+          "output": 407
+        },
+        "tool_calls": [],
+        "answer": "### Порівняння на 5 років для 100 000 грн\n\n| Варіант | Припущення | Сума наприкінці | Дохід |\n|---|---|---:|---:|\n| **Депозит** | 12% річних, щорічна капіталізація, податок 23% з відсотків | **155 564 грн** | **55 564 грн чистими** |\n| **ОВДП** | 15–16% річних, капіталізація щороку, без податку | **201 136–210 034 грн** | **101 136–110 034 грн** |\n| **Apple (AAPL)** | Історична середня дохідність 18,2% за 5 років як умовне припущення на майбутнє; податок 23% з прибутку; курс USD/UAH незмінний | **≈200 655 грн** | **≈100 655 грн** |\n\nДля Apple 100 000 грн за використаним курсом відповідають приблизно **2 392,34 USD**. Розрахунок не враховує комісії брокера, спред обміну валют і можливі дивіденди; фактична дохідність акцій може суттєво відрізнятися, а курс гривні змінитися. ОВДП оцінено в межах 15–16% — ці ставки взято з гайда **«ОВДП чи S&P 500: що вигідніше у 2026»**.\n\nЦе довідкове порівняння: депозит і ОВДП мають задані/орієнтовні ставки, а історична дохідність Apple **не гарантує** майбутнього результату."
+      }
+    ]
+  },
+  {
+    "run_id": "compare-provider-anthropic",
+    "agent": "react",
+    "timestamp": "2026-12-20T11:56:46.369+00:00",
+    "query": "Клієнт хоче інвестувати 100 000 грн на 5 років. Порівняй три варіанти: банківський депозит (12% річних), ОВДП, купівля акцій Apple. Порахуй очікуваний дохід для кожного.",
+    "models": "anthropic/claude-haiku-5.5",
+    "stop_reason": "final_answer",
+    "final_answer": "**Порівняння для 100 000 грн на 5 років**\n\n| Варіант | Дохідність | Податок | Сума через 5 років | Чистий дохід |\n|---|---|---|---|---|\n| Банківський депозит | 12% річних | 23% з кожного нарахування | **155 564 грн** | **55 564 грн** |\n| ОВДП (гривневі) | ~15% річних (орієнтир 15–16%) | не оподатковується | **201 136 грн** | **101 136 грн** |\n| Акції Apple (AAPL) | 18,2% середньорічна за 5 років | 23% з прибутку при продажу | **200 655 грн** | **100 655 грн** |\n\n**Коментар**\n\n- **Депозит** найслабший. Податок 23% (ПДФО 18% + військовий збір 5%) з'їдає частину відсотків, і реальна чиста дохідність становить близько 9,2% річних. Це розрахунок за умови, що ставка 12% і податок утримується щороку. Точну ставку податку варто уточнити в банку.\n- **ОВДП** дають найкращий результат із безпечних варіантів: відсотки не оподатковуються, а дохідність близька до 15%. Ризик пов'язаний з девальвацією гривні та кредитним ризиком держави. Розрахунок ведеться за 15%, нижньою межею орієнтира. Аукціонні ставки можуть змінюватися.\n- **Apple** дає приблизно такий самий результат, як ОВДП, але з ринковим ризиком. Ціна акції зараз 248,5 USD. Середня дохідність 18,2% за 5 років — це минуле, яке не гарантує майбутнього. Крім того, на результат впливає курс долара до гривні: якщо гривня знецінюватиметься, дохід у гривнях зросте, але падіння акції в доларах може повністю його з'їсти. Податок 23% платиться лише з прибутку при продажу, а не щороку.\n\n**Висновок:** за цими цифрами ОВДП і Apple дають близький результат, а депозит значно поступається. ОВДП надійніші, Apple має більший розкид можливих результатів. Це довідковий розрахунок, а не індивідуальна інвестиційна порада. Вибір залежить від готовності клієнта до ризику.\n\n*Джерело для ОВДП і податків: гайд «ОВДП чи S&P 500: що вигідніше у 2026» та «Декларація з Interactive Brokers за 2026 рік» (stocks.com.ua).*",
+    "summary": {
+      "llm_calls": 3,
+      "tool_calls": 6,
+      "tools_used": [
+        "knowledge_search",
+        "stock_price",
+        "knowledge_search",
+        "compound_interest",
+        "compound_interest",
+        "compound_interest"
+      ],
+      "tool_errors": 0,
+      "tokens_in": 15363,
+      "tokens_out": 2436,
+      "tokens_by_model": {
+        "anthropic/claude-haiku-5.5": {
+          "input": 15363,
+          "output": 2436
+        }
+      },
+      "elapsed_sec": 12.5
+    },
+    "steps": [
+      {
+        "timestamp": "2026-12-20T11:56:36.366+00:00",
+        "step": 1,
+        "node": "agent",
+        "model": "anthropic/claude-haiku-5.5",
+        "duration_sec": 2.492,
+        "tokens": {
+          "input": 2558,
+          "output": 481
+        },
+        "tool_calls": [
+          {
+            "name": "knowledge_search",
+            "args": {
+              "query": "ОВДП дохідність і податок на дохід",
+              "k": 3
+            }
+          },
+          {
+            "name": "stock_price",
+            "args": {
+              "ticker": "AAPL"
+            }
+          },
+          {
+            "name": "knowledge_search",
+            "args": {
+              "query": "податок на депозит банківський відсоток утримання",
+              "k": 3
+            }
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-20T11:56:36.428+00:00",
+        "step": 1,
+        "node": "tools",
+        "tool": "knowledge_search",
+        "status": "ok",
+        "output": "{\"status\": \"ok\", \"data\": {\"query\": \"ОВДП дохідність і податок на дохід\", \"results\": [{\"title\": \"ОВДП чи S&P 500: що вигідніше у 2026\", \"url\": \"https://stocks.com.ua/guides/ovdp-chy-sp500\", \"score\": 0.875, \"content\": \"ОВДП чи S&P 500: що вигідніше у 2026\\n\\n## Що це за інструменти\\n\\n|  | ОВДП у гривні | S&P 500 (ETF) |\\n| Дохідність зараз | ~15–16% річних, фіксована на строк | історично ~10% на рік у доларах, щороку по-різному |\\n| Валюта | гривня | долар |\\n| Податок для фізособи | не оподатковується | ПДФО 18% + військовий збір 5% з прибутку при продажу |\\n| Ризик | девальвація гривні, кредитний ризик держави | падіння ринку на 20–50% у кризи |\\n| Де купити | банк, застосунок «Дія», брокер в Україні | іноземний брокер (Interactive Brokers тощо) |\\n\\nОблікова ставка НБУ — 16% (з липня 202",
+        "duration_sec": 0.059
+      },
+      {
+        "timestamp": "2026-12-20T11:56:36.428+00:00",
+        "step": 1,
+        "node": "tools",
+        "tool": "stock_price",
+        "status": "ok",
+        "output": "{\"status\": \"ok\", \"data\": {\"ticker\": \"AAPL\", \"name\": \"Apple\", \"price_usd\": 248.5, \"avg_return_5y\": 18.2, \"dividend_yield\": 0.4, \"currency\": \"USD\", \"as_of\": \"2026-12-20\"}}",
+        "duration_sec": 0.059
+      },
+      {
+        "timestamp": "2026-12-20T11:56:36.428+00:00",
+        "step": 1,
+        "node": "tools",
+        "tool": "knowledge_search",
+        "status": "ok",
+        "output": "{\"status\": \"ok\", \"data\": {\"query\": \"податок на депозит банківський відсоток утримання\", \"results\": [{\"title\": \"Декларація з Interactive Brokers за 2026 рік\", \"url\": \"https://stocks.com.ua/guides/deklaratsiya-interactive-brokers\", \"score\": 0.858, \"content\": \"Декларація з Interactive Brokers за 2026 рік\\n\\n## Що декларувати, а що ні\\n\\n| Що сталося за рік | Чи декларувати | Податок в Україні |\\n| Купили акції чи ETF і тримаєте | ні | немає |\\n| Продали з прибутком | так, інвестиційний прибуток | 18% ПДФО + 5% ВЗ з прибутку в гривні |\\n| Продали зі збитком | так, щоб перенести збиток | немає; збиток зменшує прибуток наступних років |\\n| Дивіденди від американських компаній | так, іноземний дохід | 9% ПДФО + 5% ВЗ |\\n| Відсотки на залишок коштів в IBKR | так, іноземний дохід | 18% ПДФО + 5% ВЗ",
+        "duration_sec": 0.059
+      },
+      {
+        "timestamp": "2026-12-20T11:56:39.909+00:00",
+        "step": 2,
+        "node": "agent",
+        "model": "anthropic/claude-haiku-5.5",
+        "duration_sec": 3.481,
+        "tokens": {
+          "input": 5773,
+          "output": 780
+        },
+        "tool_calls": [
+          {
+            "name": "compound_interest",
+            "args": {
+              "principal": 100000,
+              "rate": 12,
+              "years": 5,
+              "tax_rate": 23,
+              "tax_timing": "each_period",
+              "frequency": "annual"
+            }
+          },
+          {
+            "name": "compound_interest",
+            "args": {
+              "principal": 100000,
+              "rate": 15,
+              "years": 5,
+              "tax_rate": 0,
+              "frequency": "annual"
+            }
+          },
+          {
+            "name": "compound_interest",
+            "args": {
+              "principal": 100000,
+              "rate": 18.2,
+              "years": 5,
+              "tax_rate": 23,
+              "tax_timing": "at_end",
+              "frequency": "annual"
+            }
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-20T11:56:39.915+00:00",
+        "step": 2,
+        "node": "tools",
+        "tool": "compound_interest",
+        "status": "ok",
+        "output": "{\"status\": \"ok\", \"data\": {\"principal\": 100000.0, \"rate\": 12.0, \"years\": 5, \"frequency\": \"annual\", \"tax_rate\": 23.0, \"tax_timing\": \"each_period\", \"gross_income\": 72160.74, \"tax\": 16596.97, \"net_income\": 55563.77, \"final_amount\": 155563.77, \"effective_annual_rate\": 12.0}}",
+        "duration_sec": 0.004
+      },
+      {
+        "timestamp": "2026-12-20T11:56:39.915+00:00",
+        "step": 2,
+        "node": "tools",
+        "tool": "compound_interest",
+        "status": "ok",
+        "output": "{\"status\": \"ok\", \"data\": {\"principal\": 100000.0, \"rate\": 15.0, \"years\": 5, \"frequency\": \"annual\", \"tax_rate\": 0.0, \"tax_timing\": \"at_end\", \"gross_income\": 101135.72, \"tax\": 0.0, \"net_income\": 101135.72, \"final_amount\": 201135.72, \"effective_annual_rate\": 15.0}}",
+        "duration_sec": 0.004
+      },
+      {
+        "timestamp": "2026-12-20T11:56:39.915+00:00",
+        "step": 2,
+        "node": "tools",
+        "tool": "compound_interest",
+        "status": "ok",
+        "output": "{\"status\": \"ok\", \"data\": {\"principal\": 100000.0, \"rate\": 18.2, \"years\": 5, \"frequency\": \"annual\", \"tax_rate\": 23.0, \"tax_timing\": \"at_end\", \"gross_income\": 130721.14, \"tax\": 30065.86, \"net_income\": 100655.28, \"final_amount\": 200655.28, \"effective_annual_rate\": 18.2}}",
+        "duration_sec": 0.004
+      },
+      {
+        "timestamp": "2026-12-20T11:56:46.366+00:00",
+        "step": 3,
+        "node": "agent",
+        "model": "anthropic/claude-haiku-5.5",
+        "duration_sec": 6.45,
+        "tokens": {
+          "input": 7032,
+          "output": 1175
+        },
+        "tool_calls": [],
+        "answer": "**Порівняння для 100 000 грн на 5 років**\n\n| Варіант | Дохідність | Податок | Сума через 5 років | Чистий дохід |\n|---|---|---|---|---|\n| Банківський депозит | 12% річних | 23% з кожного нарахування | **155 564 грн** | **55 564 грн** |\n| ОВДП (гривневі) | ~15% річних (орієнтир 15–16%) | не оподатковується | **201 136 грн** | **101 136 грн** |\n| Акції Apple (AAPL) | 18,2% середньорічна за 5 років | 23% з прибутку при продажу | **200 655 грн** | **100 655 грн** |\n\n**Коментар**\n\n- **Депозит** найслабший. Податок 23% (ПДФО 18% + військовий збір 5%) з'їдає частину відсотків, і реальна чиста дохідність становить близько 9,2% річних. Це розрахунок за умови, що ставка 12% і податок утримується щороку. Точну ставку податку варто уточнити в банку.\n- **ОВДП** дають найкращий результат із безпечних варіантів: відсотки не оподатковуються, а дохідність близька до 15%. Ризик пов'язаний з девальвацією гривні та кредитним ризиком держави. Розрахунок ведеться за 15%, нижньою межею орієнтира. Аукціонні ставки можуть змінюватися.\n- **Apple** дає приблизно такий самий результат, як ОВДП, але з ринковим ризиком. Ціна акції зараз 248,5 USD. Середня дохідність 18,2% за 5 років — це минуле, яке не гарантує майбутнього. Крім того, на результат впливає курс долара до гривні: якщо гривня знецінюватиметься, дохід у гривнях зросте, але падіння акції в доларах може повністю його з'їсти. Податок 23% платиться лише з прибутку при продажу, а не щороку.\n\n**Висновок:** за цими цифрами ОВДП і Apple дають близьки"
+      }
+    ]
+  }
+]

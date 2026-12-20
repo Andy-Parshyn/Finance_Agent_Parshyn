@@ -1,0 +1,14 @@
+# runtime: SQLite-бази і ChromaDB, створюються ноутбуком
+data/
+*.db
+
+# статті stocks.com.ua: ноутбук завантажує їх при першому запуску
+knowledge_base/
+
+# секрети
+.env
+
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store

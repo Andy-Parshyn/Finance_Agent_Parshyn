@@ -1,0 +1,15 @@
+langgraph>=1.3.5
+langchain>=1.7.0
+langchain-openrouter>=0.3.0
+langgraph-checkpoint-sqlite>=3.2.0
+langchain-chroma>=1.2.0
+chromadb>=1.5.9
+langchain-huggingface>=1.3.0
+sentence-transformers>=6.3.0
+langchain-text-splitters
+beautifulsoup4
+requests
+pandas
+pytest>=8.3
+langsmith
+jupyter
